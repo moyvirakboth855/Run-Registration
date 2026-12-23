@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f6" />
+    <title>Fuel 10 Edition 2 · Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="brand-header">
+        <p class="brand-presented">NEAK Sport · Edition 2</p>
+        <h1 class="brand-mark">Fuel 10</h1>
+        <p class="brand-slogan">SUFFER TODAY. SHINE TOMORROW.</p>
+        <p class="brand-idea">Run to the rhythm of Cambodia.</p>
+
+        <ul class="event-facts" aria-label="Event at a glance">
+          <li>
+            <span>Race day</span>
+            <strong>Sunday 28 March 2027</strong>
+          </li>
+          <li>
+            <span>Start</span>
+            <strong>5:50 AM</strong>
+          </li>
+          <li>
+            <span>Distance</span>
+            <strong>10 Kilometer</strong>
+            <small>1,200 runners</small>
+          </li>
+          <li>
+            <span>Categories</span>
+            <strong>Elite &amp; Open</strong>
+            <small>12 winners · $500 prize pool</small>
+          </li>
+          <li>
+            <span>Venue</span>
+            <strong>Chip Mong 271 Mega Mall</strong>
+            <small>Phnom Penh</small>
+          </li>
+        </ul>
+      </header>
+
+      <nav class="checkout-progress" aria-label="Registration progress">
+        <div class="stepper-wrap">
+          <span class="stepper-rail" aria-hidden="true">
+            <span class="stepper-rail-fill" id="stepper-rail-fill"></span>
+          </span>
+          <ol class="stepper">
+            <li class="stepper-item is-active" data-top-step="1">
+              <button type="button" class="stepper-btn" aria-current="step">
+                <span class="stepper-dot">
+                  <span class="dot-num">1</span>
+                  <svg
+                    class="dot-check"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 10.5L8 14.5L16 6.5" />
+                  </svg>
+                </span>
+                <span class="stepper-label">Tickets</span>
+              </button>
+            </li>
+            <li class="stepper-item" data-top-step="2">
+              <button type="button" class="stepper-btn">
+                <span class="stepper-dot">
+                  <span class="dot-num">2</span>
+                  <svg
+                    class="dot-check"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 10.5L8 14.5L16 6.5" />
+                  </svg>
+                </span>
+                <span class="stepper-label">Participants</span>
+              </button>
+            </li>
+            <li class="stepper-item" data-top-step="3">
+              <button type="button" class="stepper-btn">
+                <span class="stepper-dot">
+                  <span class="dot-num">3</span>
+                  <svg
+                    class="dot-check"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 10.5L8 14.5L16 6.5" />
+                  </svg>
+                </span>
+                <span class="stepper-label">Review</span>
+              </button>
+            </li>
+            <li class="stepper-item" data-top-step="4">
+              <button type="button" class="stepper-btn">
+                <span class="stepper-dot">
+                  <span class="dot-num">4</span>
+                  <svg
+                    class="dot-check"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 10.5L8 14.5L16 6.5" />
+                  </svg>
+                </span>
+                <span class="stepper-label">Payment</span>
+              </button>
+            </li>
+          </ol>
+        </div>
+      </nav>
+
+      <main class="panel">
+        <form id="fuel10-registration-form" action="/register" method="post" novalidate>
+          <input type="hidden" id="race_category" value="open" />
+          <input type="hidden" id="best_10k_time" value="" />
+
+          <!-- Step 1: Tickets -->
+          <section class="screen" data-screen="tickets">
+            <h2 class="step-title">How many tickets?</h2>
+            <p class="step-help">Choose one 10K race entry for each participant you want to register.</p>
+
+            <div class="ticket-card">
+              <div class="ticket-info">
+                <strong>10K Race Entry</strong>
+                <span>Fuel 10 Edition 2 · Sunday 28 March 2027</span>
+              </div>
+              <div class="ticket-price">
+                <span class="ticket-tier" id="ticket-tier-name">Early Bird</span>
+                <strong class="ticket-amount" id="ticket-price">$19</strong>
+              </div>
+              <div class="qty-control">
+                <button
+                  type="button"
+                  id="ticket-minus"
+                  class="qty-btn"
+                  aria-label="Decrease tickets"
+                  disabled
+                >
+                  −
+                </button>
+                <span class="qty-value" id="ticket-count" aria-live="polite">1</span>
+                <button type="button" id="ticket-plus" class="qty-btn" aria-label="Increase tickets">+</button>
+              </div>
+            </div>
+
+            <p class="field-hint">Up to 10 participants per registration.</p>
+
+            <div class="receipt-inline" aria-live="polite">
+              <span id="tickets-receipt-line">10K Race Entry × 1</span>
+              <strong id="tickets-total">$19</strong>
+            </div>
+
+            <div class="nav-row">
+              <button type="button" id="tickets-next" class="btn-primary">Continue</button>
+            </div>
+          </section>
+
+          <!-- Step 2: Participants -->
+          <section class="screen hidden" data-screen="participants">
+            <div class="participant-head">
+              <div>
+                <p class="participant-count" id="participant-counter">Participant 1 of 1</p>
+                <h2 class="step-title" id="participant-step-title">Personal details</h2>
+              </div>
+            </div>
+
+            <div class="sub-progress" aria-hidden="true">
+              <span class="sub-seg is-on"></span>
+              <span class="sub-seg"></span>
+              <span class="sub-seg"></span>
+              <span class="sub-seg"></span>
+            </div>
+
+            <!-- Participant substep: Personal details -->
+            <div class="substep" data-substep="0">
+              <div class="field">
+                <label for="full_name">Full name <span class="req">*</span></label>
+                <input type="text" id="full_name" placeholder="Name on your bib" autocomplete="name" />
+                <span class="error-msg" id="err-full_name"></span>
+              </div>
+
+              <div class="field">
+                <label for="email">Email <span class="req">*</span></label>
+                <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+                <div class="email-check-box hidden" id="email-check-box" aria-live="polite">
+                  <span id="email-check-text"></span>
+                </div>
+                <span class="error-msg" id="err-email"></span>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="phone">Phone or Telegram <span class="req">*</span></label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    placeholder="012 345 678"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    maxlength="16"
+                  />
+                  <p class="field-hint">8 to 12 digits</p>
+                  <span class="error-msg" id="err-phone"></span>
+                </div>
+
+                <div class="field">
+                  <label for="dob">Date of birth <span class="req">*</span></label>
+                  <input type="date" id="dob" min="1900-01-01" />
+                  <span class="error-msg" id="err-dob"></span>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <fieldset class="field">
+                  <legend class="field-label">Gender <span class="req">*</span></legend>
+                  <div class="segmented" id="gender-options" role="group" aria-label="Gender">
+                    <button type="button" class="choice-btn" data-value="male" aria-pressed="false">Male</button>
+                    <button type="button" class="choice-btn" data-value="female" aria-pressed="false">Female</button>
+                  </div>
+                  <input type="hidden" id="gender" value="" />
+                  <span class="error-msg" id="err-gender"></span>
+                </fieldset>
+
+                <div class="field">
+                  <label for="nationality">Nationality <span class="req">*</span></label>
+                  <div class="combo-wrap" id="nationality-combo">
+                    <input
+                      type="text"
+                      id="nationality"
+                      placeholder="Select or type"
+                      autocomplete="off"
+                      role="combobox"
+                      aria-expanded="false"
+                      aria-controls="nationality-menu"
+                    />
+                    <button type="button" class="combo-toggle" id="nationality-toggle" aria-label="Show nationalities">
+                      <svg
+                        class="select-chevron"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M5 7.5L10 12.5L15 7.5" />
+                      </svg>
+                    </button>
+                    <ul class="select-menu hidden" id="nationality-menu" role="listbox"></ul>
+                  </div>
+                  <span class="error-msg" id="err-nationality"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Participant substep: Race category -->
+            <div class="substep hidden" data-substep="1">
+              <label class="check-row" for="first_10k">
+                <input type="checkbox" id="first_10k" value="yes" />
+                <span>
+                  <strong>This is my first 10K</strong>
+                  <small>Skip the time and enter the Open category</small>
+                </span>
+              </label>
+
+              <div class="field" id="time-input-wrapper">
+                <label for="time_min">Best or estimated 10K time <span class="req">*</span></label>
+                <div class="time-split" role="group" aria-label="Best or estimated 10K time">
+                  <div class="time-unit">
+                    <input
+                      type="text"
+                      id="time_min"
+                      inputmode="numeric"
+                      placeholder="mm"
+                      maxlength="3"
+                      aria-label="Minutes"
+                      autocomplete="off"
+                    />
+                  </div>
+                  <span class="time-colon" aria-hidden="true">:</span>
+                  <div class="time-unit">
+                    <input
+                      type="text"
+                      id="time_sec"
+                      inputmode="numeric"
+                      placeholder="ss"
+                      maxlength="2"
+                      aria-label="Seconds"
+                      autocomplete="off"
+                    />
+                  </div>
+                </div>
+                <p class="field-hint">Elite qualification: men under 42:30, women under 45:00.</p>
+                <span class="error-msg" id="err-best_10k_time"></span>
+              </div>
+
+              <div class="field hidden" id="category-result-wrapper">
+                <div class="category-box" id="category-display">
+                  <span class="cat-label">Your category</span>
+                  <strong class="cat-value" id="category-value">OPEN</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Participant substep: Race kit -->
+            <div class="substep hidden" data-substep="2">
+              <fieldset class="field">
+                <legend class="field-label">T-shirt size <span class="req">*</span></legend>
+                <div class="segmented size-grid" id="shirt-options" role="group" aria-label="T-shirt size">
+                  <button type="button" class="choice-btn" data-value="XS" aria-pressed="false">XS</button>
+                  <button type="button" class="choice-btn" data-value="S" aria-pressed="false">S</button>
+                  <button type="button" class="choice-btn" data-value="M" aria-pressed="false">M</button>
+                  <button type="button" class="choice-btn" data-value="L" aria-pressed="false">L</button>
+                  <button type="button" class="choice-btn" data-value="XL" aria-pressed="false">XL</button>
+                  <button type="button" class="choice-btn" data-value="2XL" aria-pressed="false">2XL</button>
+                </div>
+                <input type="hidden" id="shirt_size" value="" />
+                <span class="error-msg" id="err-shirt_size"></span>
+              </fieldset>
+
+              <div class="field">
+                <label for="team">Team or club <span class="req">*</span></label>
+                <input type="text" id="team" value="None" />
+                <p class="field-hint">Leave as “None” if you are running alone.</p>
+                <span class="error-msg" id="err-team"></span>
+              </div>
+            </div>
+
+            <!-- Participant substep: Emergency contact -->
+            <div class="substep hidden" data-substep="3">
+              <div class="field-row">
+                <div class="field">
+                  <label for="emergency_name">Contact name <span class="req">*</span></label>
+                  <input type="text" id="emergency_name" placeholder="Parent, partner, or friend" />
+                  <span class="error-msg" id="err-emergency_name"></span>
+                </div>
+
+                <div class="field">
+                  <label for="emergency_phone">Contact phone <span class="req">*</span></label>
+                  <input type="tel" id="emergency_phone" placeholder="012 987 654" inputmode="tel" maxlength="16" />
+                  <p class="field-hint">8 to 12 digits</p>
+                  <span class="error-msg" id="err-emergency_phone"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="medical_notes">Medical conditions or allergies <span class="opt">Optional</span></label>
+                <textarea id="medical_notes" rows="3" placeholder="Leave blank if none"></textarea>
+              </div>
+            </div>
+
+            <div class="nav-row split">
+              <button type="button" id="participant-back" class="btn-secondary">Back</button>
+              <button type="button" id="participant-next" class="btn-primary">Continue</button>
+            </div>
+          </section>
+
+          <!-- Step 3: Review -->
+          <section class="screen hidden" data-screen="review">
+            <h2 class="step-title">Review your details</h2>
+            <p class="step-help" id="review-help">Check your details and accept the race rules before payment.</p>
+
+            <div class="review-list" id="review-list"></div>
+
+            <div class="receipt-box" aria-label="Receipt">
+              <h3 class="receipt-title">Receipt</h3>
+              <div class="receipt-row">
+                <span id="review-receipt-line">10K Race Entry × 1</span>
+                <span id="review-receipt-amount">$19</span>
+              </div>
+              <p class="receipt-note" id="review-receipt-note">Early Bird price · $19 each</p>
+              <div class="receipt-row receipt-total">
+                <span>Total</span>
+                <strong id="review-total">$19</strong>
+              </div>
+            </div>
+
+            <div class="waiver-box">
+              <h3>Race rules and waiver</h3>
+              <ul class="waiver-rules">
+                <li>
+                  <strong>Packet pickup — Saturday 27 March 2027.</strong>
+                  Your t-shirt and race pack must be collected at pickup or on race day. If you don't
+                  collect them then, you cannot get them later.
+                </li>
+                <li>
+                  <strong>Finisher medal — finishers only.</strong>
+                  The finisher medal is only for runners who complete the race. If you don't run, or
+                  don't finish the 10K, you will not receive one. Please don't register if you can't
+                  attend and run.
+                </li>
+                <li>
+                  <strong>No refunds and no transfers.</strong>
+                  All sales are final once you register.
+                </li>
+              </ul>
+              <label class="waiver-check" for="waiver_agreed">
+                <input type="checkbox" id="waiver_agreed" name="waiver_agreed" value="yes" />
+                <span>
+                  I confirm every participant I am registering is fit to run 10K, accept the NEAK Sport
+                  event waiver (with parental consent for anyone under 18), and agree to the pickup,
+                  medal, and no-refund rules above. <span class="req">*</span>
+                </span>
+              </label>
+              <span class="error-msg" id="err-waiver_agreed"></span>
+            </div>
+
+            <div class="nav-row split">
+              <button type="button" id="review-back" class="btn-secondary">Back</button>
+              <button type="button" id="review-continue" class="btn-primary">Continue to payment</button>
+            </div>
+          </section>
+
+          <!-- Step 4: Payment -->
+          <section class="screen hidden" data-screen="payment">
+            <h2 class="step-title">Payment</h2>
+            <p class="step-help">Check the amount, then complete payment to finish your registration.</p>
+
+            <div class="receipt-box" aria-label="Amount to pay">
+              <h3 class="receipt-title">Amount to pay</h3>
+              <div class="receipt-row">
+                <span id="payment-receipt-line">10K Race Entry × 1</span>
+                <span id="payment-receipt-amount">$19</span>
+              </div>
+              <p class="receipt-note" id="payment-receipt-note">Early Bird price · $19 each</p>
+              <div class="receipt-row receipt-total">
+                <span>Total</span>
+                <strong id="payment-total">$19</strong>
+              </div>
+            </div>
+
+            <p class="policy-note">
+              No refunds and no transfers. Packet pickup is Saturday 27 March 2027 — race packs must be
+              collected at pickup. Finisher medals are only for runners who complete the 10K.
+            </p>
+
+            <div class="payment-slot" id="payment-slot">
+              <p>Payment method will appear here.</p>
+            </div>
+
+            <div class="nav-row split">
+              <button type="button" id="payment-back" class="btn-secondary">Back</button>
+              <button type="submit" id="submit-btn" class="btn-primary">Complete registration</button>
+            </div>
+          </section>
+
+          <div id="serialized-fields"></div>
+        </form>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
