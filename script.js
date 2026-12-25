@@ -4,7 +4,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // ======================================================================
 
   const MAX_TICKETS = 10;
-  const STORAGE_KEY = "fuel10-registration-progress";
   const WAIVER_ERROR_MESSAGE =
     "Please agree to the race rules and waiver before proceeding to payment.";
   const SUBSTEP_TITLES = ["Personal details", "Race category", "Race kit", "Emergency contact"];
@@ -100,6 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const ticketTierName = document.getElementById("ticket-tier-name");
   const ticketPrice = document.getElementById("ticket-price");
   const ticketsReceiptLine = document.getElementById("tickets-receipt-line");
+  const ticketsReceiptTest = document.getElementById("tickets-receipt-test");
   const ticketsTotal = document.getElementById("tickets-total");
 
   const reviewReceiptLine = document.getElementById("review-receipt-line");
@@ -298,13 +298,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const ticketCount = participants.length;
     const priceEach = formatUsd(tier.price);
     const total = formatUsd(tier.price * ticketCount);
-    const lineText = `10K Race Entry × ${ticketCount}`;
+    const lineText = `Race Entry × ${ticketCount}`;
+    const testReceipt = `${ticketCount} Tickets · ${total}`;
     const noteText = `${tier.name} price · ${priceEach} each`;
 
     // Tickets screen
     ticketTierName.textContent = tier.name;
     ticketPrice.textContent = priceEach;
     ticketsReceiptLine.textContent = lineText;
+    ticketsReceiptTest.textContent = testReceipt;
     ticketsTotal.textContent = total;
 
     // Review screen receipt
@@ -318,6 +320,8 @@ document.addEventListener("DOMContentLoaded", () => {
     paymentReceiptAmount.textContent = total;
     paymentReceiptNote.textContent = noteText;
     paymentTotal.textContent = total;
+
+    console.log({ticketCounts:ticketCount, totals:total})
   }
 
   // ======================================================================
@@ -497,7 +501,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (waiverCheckbox.checked) {
       setFieldError("waiver_agreed", "");
     }
-    saveProgress();
   });
 
   // ======================================================================
@@ -510,6 +513,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!participant) return;
 
     participant.full_name = fullNameInput.value.trim();
+  
     participant.email = emailInput.value.trim();
     participant.phone = phoneInput.value.trim();
     participant.dob = dobInput.value;
@@ -525,8 +529,6 @@ document.addEventListener("DOMContentLoaded", () => {
     participant.emergency_name = emergencyNameInput.value.trim();
     participant.emergency_phone = emergencyPhoneInput.value.trim();
     participant.medical_notes = medicalNotesInput.value.trim();
-
-    saveProgress();
   }
 
   /** Copy a participant object back into the form. */
@@ -565,82 +567,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Every edit inside the participant screen is saved right away.
   participantsScreen.addEventListener("input", syncCurrentParticipantFromForm);
   participantsScreen.addEventListener("change", syncCurrentParticipantFromForm);
-
-  // ======================================================================
-  // 8b. Saving and restoring progress with sessionStorage
-  // ======================================================================
-
-  /**
-   * Save the whole registration state in sessionStorage.
-   * sessionStorage keeps data while the browser tab is open, so a page
-   * refresh does not lose what the user already typed.
-   */
-  function saveProgress() {
-    try {
-      const progress = {
-        participants: participants,
-        visited: visited,
-        currentScreen: currentScreen,
-        currentParticipantIndex: currentParticipantIndex,
-        currentSubstep: currentSubstep,
-        editingFromReview: editingFromReview,
-        waiverAgreed: waiverCheckbox.checked
-      };
-
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-    } catch (error) {
-      // sessionStorage can be blocked (for example in some private modes).
-      // The form still works, it just will not survive a refresh.
-    }
-  }
-
-  /** Read saved state back. Returns true when something was restored. */
-  function loadProgress() {
-    let saved;
-
-    try {
-      const raw = sessionStorage.getItem(STORAGE_KEY);
-      if (!raw) return false;
-      saved = JSON.parse(raw);
-    } catch (error) {
-      return false;
-    }
-
-    if (!saved || !Array.isArray(saved.participants) || saved.participants.length === 0) {
-      return false;
-    }
-
-    // Fill each saved participant with defaults first, so a save from an
-    // older version of the page still has every field.
-    participants.length = 0;
-    saved.participants.forEach((savedParticipant) => {
-      participants.push(Object.assign(createEmptyParticipant(), savedParticipant));
-    });
-
-    if (saved.visited) {
-      visited.tickets = true;
-      visited.participants = Boolean(saved.visited.participants);
-      visited.review = Boolean(saved.visited.review);
-      visited.payment = Boolean(saved.visited.payment);
-    }
-
-    const savedIndex = Number(saved.currentParticipantIndex);
-    currentParticipantIndex = savedIndex >= 0 && savedIndex < participants.length ? savedIndex : 0;
-
-    const savedSubstep = Number(saved.currentSubstep);
-    currentSubstep = savedSubstep >= 0 && savedSubstep <= 3 ? savedSubstep : 0;
-
-    editingFromReview = Boolean(saved.editingFromReview);
-    waiverCheckbox.checked = Boolean(saved.waiverAgreed);
-
-    if (Object.keys(SCREEN_STEPS).includes(saved.currentScreen)) {
-      currentScreen = saved.currentScreen;
-    } else {
-      currentScreen = "tickets";
-    }
-
-    return true;
-  }
 
   // ======================================================================
   // 9. 10K time input and Elite / Open category
@@ -889,6 +815,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ticketMinus.disabled = participants.length <= 1;
     ticketPlus.disabled = participants.length >= MAX_TICKETS;
 
+    console.log({ticketMinusUi:ticketMinus.disabled, ticketPlusUi:ticketPlus.disabled})
     updatePriceDisplay();
   }
 
@@ -911,6 +838,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     updateTicketUI();
     fillFormFromParticipant(participants[currentParticipantIndex]);
+    console.log({count:nextCount, participantLength:participants.length, participantIndex:participants[currentParticipantIndex]})
   }
 
   ticketMinus.addEventListener("click", () => {
@@ -965,8 +893,6 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       participantNext.textContent = "Continue";
     }
-
-    saveProgress();
   }
 
   function updateStepper() {
@@ -1012,7 +938,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updatePriceDisplay();
     updateStepper();
 
-    saveProgress();
+    console.log({stepNames:name, currentScreen:currentScreen})
   }
 
   // Clicking a finished step in the top bar jumps back to it.
@@ -1246,7 +1172,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updateTicketUI();
     fillFormFromParticipant(participants[currentParticipantIndex]);
     renderReview();
-    saveProgress();
   }
 
   reviewBack.addEventListener("click", () => {
@@ -1341,7 +1266,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // 16. Start
   // ======================================================================
 
-  loadProgress();
   currentParticipantIndex = Math.min(currentParticipantIndex, participants.length - 1);
 
   updateTicketUI();
