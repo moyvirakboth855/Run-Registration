@@ -1,0 +1,57 @@
+// ======================================================================
+// Pure helpers: no DOM access, so they can also be tested with Node.
+// ======================================================================
+
+import { PRICE_TIERS } from "./config.js";
+
+export function formatUsd(amount) {
+  return `$${amount}`;
+}
+
+/** Format a Date as "YYYY-MM-DD" in the user's local time. */
+export function toDateString(date) {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0")
+  ].join("-");
+}
+
+export function isValidEmailFormat(rawEmail) {
+  const email = rawEmail.trim().toLowerCase();
+  const pattern = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/;
+  return pattern.test(email) && !email.includes("..");
+}
+
+export function digitsOnly(text) {
+  return text.replace(/\D/g, "");
+}
+
+/** Return the price tier that applies on the given day. */
+export function getPriceTier(date) {
+  const dateString = toDateString(date);
+  const activeTier = PRICE_TIERS.find((tier) => dateString <= tier.endDate);
+  return activeTier || PRICE_TIERS[PRICE_TIERS.length - 1];
+}
+
+/** "012345678" -> "012 345 678"; keeps a leading "+" if present. */
+export function formatPhoneNumber(rawValue) {
+  const trimmed = rawValue.trim();
+  const hasPlus = trimmed.startsWith("+");
+  const digits = digitsOnly(trimmed).slice(0, 12);
+  const grouped = digits.replace(/(\d{3})(?=\d)/g, "$1 ");
+  return hasPlus ? `+${grouped}` : grouped;
+}
+
+export function getGenderText(gender) {
+  if (gender === "male") return "Male";
+  if (gender === "female") return "Female";
+  return "";
+}
+
+/** "ELITE MEN", "OPEN WOMEN", ... for the review card. */
+export function getCategoryName(participant) {
+  const genderLabel = participant.gender === "female" ? "WOMEN" : "MEN";
+  const category = participant.race_category === "elite" ? "ELITE" : "OPEN";
+  return `${category} ${genderLabel}`;
+}

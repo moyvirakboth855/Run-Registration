@@ -1,0 +1,51 @@
+/* Buttons */
+
+.nav-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.nav-row.split {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+}
+
+.btn-primary,
+.btn-secondary {
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  border-color: var(--green-hover);
+  background: var(--green-hover);
+}
+
+.btn-secondary {
+  border: 1px solid var(--line-input);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.btn-secondary:hover { background: #f5f5f5; }
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+

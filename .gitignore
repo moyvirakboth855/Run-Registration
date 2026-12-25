@@ -1,0 +1,29 @@
+# Node / npm
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Lockfiles (uncomment if the team wants to commit them)
+# package-lock.json
+
+# Environment files and secrets
+.env
+.env.*
+*.local
+
+# Build output
+dist/
+build/
+.next/
+out/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs
+*.log

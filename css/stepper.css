@@ -1,0 +1,118 @@
+/* Stepper */
+
+.checkout-progress {
+  margin: 24px auto 20px;
+}
+
+.stepper-wrap {
+  position: relative;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.stepper-rail {
+  position: absolute;
+  top: 16px;
+  right: 12.5%;
+  left: 12.5%;
+  height: 2px;
+  background: #d6dad7;
+}
+
+.stepper-rail-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--green);
+  transition: width 0.25s ease;
+}
+
+.stepper {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepper-item {
+  min-width: 0;
+  text-align: center;
+}
+
+.stepper-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stepper-btn:not(:disabled) { cursor: pointer; }
+
+.stepper-btn:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.stepper-dot {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #cfd4d0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dot-check {
+  display: none;
+  width: 16px;
+  height: 16px;
+}
+
+.stepper-label {
+  display: block;
+  max-width: 100%;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
+}
+
+.stepper-item.is-active .stepper-dot,
+.stepper-item.is-done .stepper-dot {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.stepper-item.is-done .dot-num { display: none; }
+.stepper-item.is-done .dot-check { display: block; }
+
+.stepper-item.is-active .stepper-label { color: var(--green); }
+.stepper-item.is-done .stepper-label { color: var(--text-soft); }
+
+.stepper-btn:not(:disabled):not(.is-locked):hover .stepper-dot {
+  border-color: var(--green);
+}
+

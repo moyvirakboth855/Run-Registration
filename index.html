@@ -4,14 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f7f6" />
-    <title>Event Running Edition 2 · Registration</title>
+    <title>New Year Run Edition 2 · Registration</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/stepper.css" />
+    <link rel="stylesheet" href="css/tickets.css" />
+    <link rel="stylesheet" href="css/participant.css" />
+    <link rel="stylesheet" href="css/nationality.css" />
+    <link rel="stylesheet" href="css/category.css" />
+    <link rel="stylesheet" href="css/receipt.css" />
+    <link rel="stylesheet" href="css/review.css" />
+    <link rel="stylesheet" href="css/buttons.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
   </head>
   <body>
     <div class="page">
@@ -24,7 +34,7 @@
         <ul class="event-facts" aria-label="Event at a glance">
           <li>
             <span>Race day</span>
-            <strong>Saturday 31 December 2026</strong>
+            <strong>Thursday 31 December 2026</strong>
           </li>
           <li>
             <span>Start</span>
@@ -139,7 +149,7 @@
       </nav>
 
       <main class="panel">
-        <form id="fuel10-registration-form" action="/register" method="post" novalidate>
+        <form id="newyearrun-registration-form" action="/register" method="post" novalidate>
           <input type="hidden" id="race_category" value="open" />
           <input type="hidden" id="best_10k_time" value="" />
 
@@ -151,7 +161,7 @@
             <div class="ticket-card">
               <div class="ticket-info">
                 <strong>Race Ticket</strong>
-                <span>New Year Run Edition 2 · Saturday 31 December 2026</span>
+                <span>New Year Run Edition 2 · Thursday 31 December 2026</span>
               </div>
               <div class="ticket-price">
                 <span class="ticket-tier" id="ticket-tier-name">Early Bird</span>
@@ -176,7 +186,6 @@
 
             <div class="receipt-inline" aria-live="polite">
               <span id="tickets-receipt-line">Race Entry × 1</span>
-              <span id ="tickets-receipt-test"> 1 Tickets · $19</span>
               <strong id="tickets-total">$19</strong>
             </div>
 
@@ -397,7 +406,7 @@
             <div class="receipt-box" aria-label="Receipt">
               <h3 class="receipt-title">Receipt</h3>
               <div class="receipt-row">
-                <span id="review-receipt-line">10K Race Entry × 1</span>
+                <span id="review-receipt-line">Race Entry × 1</span>
                 <span id="review-receipt-amount">$19</span>
               </div>
               <p class="receipt-note" id="review-receipt-note">Early Bird price · $19 each</p>
@@ -411,7 +420,7 @@
               <h3>Race rules and waiver</h3>
               <ul class="waiver-rules">
                 <li>
-                  <strong>Packet pickup — Saturday 27 March 2027.</strong>
+                  <strong>Packet pickup — Wednesday 30 December 2026.</strong>
                   Your t-shirt and race pack must be collected at pickup or on race day. If you don't
                   collect them then, you cannot get them later.
                 </li>
@@ -429,7 +438,7 @@
               <label class="waiver-check" for="waiver_agreed">
                 <input type="checkbox" id="waiver_agreed" name="waiver_agreed" value="yes" />
                 <span>
-                  I confirm every participant I am registering is fit to run 10K, accept the NEAK Sport
+                  I confirm every participant I am registering is fit to run 10K, accept the Event Running
                   event waiver (with parental consent for anyone under 18), and agree to the pickup,
                   medal, and no-refund rules above. <span class="req">*</span>
                 </span>
@@ -451,7 +460,7 @@
             <div class="receipt-box" aria-label="Amount to pay">
               <h3 class="receipt-title">Amount to pay</h3>
               <div class="receipt-row">
-                <span id="payment-receipt-line">10K Race Entry × 1</span>
+                <span id="payment-receipt-line">Race Entry × 1</span>
                 <span id="payment-receipt-amount">$19</span>
               </div>
               <p class="receipt-note" id="payment-receipt-note">Early Bird price · $19 each</p>
@@ -462,7 +471,7 @@
             </div>
 
             <p class="policy-note">
-              No refunds and no transfers. Packet pickup is Saturday 27 March 2027 — race packs must be
+              No refunds and no transfers. Packet pickup is Wednesday 30 December 2026 — race packs must be
               collected at pickup. Finisher medals are only for runners who complete the 10K.
             </p>
 
@@ -481,6 +490,18 @@
       </main>
     </div>
 
-    <script src="script.js"></script>
+    <p id="file-protocol-hint" class="file-protocol-hint" hidden>
+      ES modules need a local web server. Run
+      <code>python3 -m http.server 8000</code> in this folder, then open
+      <code>http://localhost:8000</code>.
+    </p>
+
+    <script>
+      // ES modules do not load from file:// — explain how to run a server.
+      if (location.protocol === "file:") {
+        document.getElementById("file-protocol-hint").hidden = false;
+      }
+    </script>
+    <script type="module" src="js/app.js"></script>
   </body>
 </html>
