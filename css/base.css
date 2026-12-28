@@ -42,10 +42,21 @@ body {
 }
 
 
+@keyframes promo-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.promo-fade {
+  animation: promo-fade 0.8s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

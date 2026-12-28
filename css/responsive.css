@@ -30,13 +30,8 @@
   .rv-grid { grid-template-columns: 1fr; }
 
   .ticket-card {
-    flex-wrap: wrap;
     padding: 16px;
   }
-
-  .ticket-info { flex: 1 1 100%; }
-
-  .ticket-price { text-align: left; }
 
   .qty-control { margin-left: auto; }
 

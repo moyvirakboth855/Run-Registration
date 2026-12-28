@@ -4,7 +4,13 @@
 // ======================================================================
 
 import { WAIVER_ERROR_MESSAGE, SCREEN_STEPS, STEP_SCREENS } from "./config.js";
-import { digitsOnly, formatPhoneNumber, isValidEmailFormat, getPriceTier } from "./helpers.js";
+import {
+  digitsOnly,
+  formatPhoneNumber,
+  isValidEmailFormat,
+  getPriceTier,
+  getPromo
+} from "./helpers.js";
 import { state, todayString } from "./state.js";
 import { setFieldError, clearErrors, focusFirstInvalid, setPressed, clearFieldErrorOnEdit } from "./ui.js";
 import { evaluateCategory } from "./category.js";
@@ -41,9 +47,11 @@ import {
   nationalityMenu,
   first10kCheckbox,
   minInput,
-  secInput
+  secInput,
+  promoInput,
+  promoApply
 } from "./dom.js";
-
+import { updatePriceDisplay } from "./pricing.js";
 // ======================================================================
 // Setup
 // ======================================================================
@@ -221,6 +229,24 @@ ticketsNext.addEventListener("click", () => {
 });
 
 // ======================================================================
+// Referral / promo code (review screen)
+// ======================================================================
+
+function applyPromoCode() {
+  state.promoCode = promoInput.value;
+  updatePriceDisplay();
+}
+
+promoApply.addEventListener("click", applyPromoCode);
+
+promoInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    applyPromoCode();
+  }
+});
+
+// ======================================================================
 // Stepper: clicking a finished step jumps back to it
 // ======================================================================
 
@@ -374,11 +400,17 @@ function serializeParticipants() {
   }
 
   const tier = getPriceTier(new Date());
+  const promo = getPromo(state.promoCode);
+  const subtotal = tier.price * state.participants.length;
+  const discount = promo ? Math.min(promo.discount, subtotal) : 0;
+  const totalPrice = Math.round((subtotal - discount) * 100) / 100;
 
   addHiddenInput("ticket_count", state.participants.length);
   addHiddenInput("price_tier", tier.name);
   addHiddenInput("price_per_ticket", tier.price);
-  addHiddenInput("total_price", tier.price * state.participants.length);
+  addHiddenInput("total_price", totalPrice);
+  addHiddenInput("promo_code", promo ? promo.code : "");
+  addHiddenInput("discount", discount);
 
   state.participants.forEach((participant, index) => {
     Object.keys(participant).forEach((key) => {

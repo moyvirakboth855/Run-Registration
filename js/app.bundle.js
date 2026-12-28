@@ -1,7 +1,7 @@
 /* Generated from js/*.js by `npm run build` — do not edit directly. */
 (() => {
   // js/config.js
-  var MAX_TICKETS = 10;
+  var MAX_TICKETS = 5;
   var WAIVER_ERROR_MESSAGE = "Please agree to the race rules and waiver before proceeding to payment.";
   var SUBSTEP_TITLES = ["Personal details", "Race category", "Race kit", "Emergency contact"];
   var SCREEN_STEPS = { tickets: 1, participants: 2, review: 3, payment: 4 };
@@ -10,6 +10,9 @@
     { name: "Early", price: 19, endDate: "2027-01-31" },
     { name: "Regular", price: 22, endDate: "2027-03-15" },
     { name: "Late", price: 25, endDate: "2027-03-27" }
+  ];
+  var PROMO_CODE = [
+    { code: "both168", discount: 2 }
   ];
   var NATIONALITIES = [
     "Cambodian",
@@ -64,7 +67,13 @@
 
   // js/helpers.js
   function formatUsd(amount) {
-    return `$${amount}`;
+    const value = Math.round(amount * 100) / 100;
+    return `$${Number.isInteger(value) ? value : value.toFixed(2)}`;
+  }
+  function getPromo(rawCode) {
+    const code = String(rawCode || "").trim().toUpperCase();
+    if (!code) return null;
+    return PROMO_CODE.find((promo) => promo.code.toUpperCase() === code) || null;
   }
   function toDateString(date) {
     return [
@@ -135,7 +144,8 @@
     currentScreen: "tickets",
     currentParticipantIndex: 0,
     currentSubstep: 0,
-    editingFromReview: false
+    editingFromReview: false,
+    promoCode: ""
   };
   var todayString = toDateString(/* @__PURE__ */ new Date());
 
@@ -202,6 +212,8 @@
   var ticketPlus = document.getElementById("ticket-plus");
   var ticketCountEl = document.getElementById("ticket-count");
   var ticketsNext = document.getElementById("tickets-next");
+  var promoInput = document.getElementById("promo-input");
+  var promoApply = document.getElementById("promo-apply");
   var ticketTierName = document.getElementById("ticket-tier-name");
   var ticketPrice = document.getElementById("ticket-price");
   var ticketsReceiptLine = document.getElementById("tickets-receipt-line");
@@ -209,10 +221,12 @@
   var reviewReceiptLine = document.getElementById("review-receipt-line");
   var reviewReceiptAmount = document.getElementById("review-receipt-amount");
   var reviewReceiptNote = document.getElementById("review-receipt-note");
+  var reviewReceiptDiscount = document.getElementById("review-receipt-discount");
   var reviewTotal = document.getElementById("review-total");
   var paymentReceiptLine = document.getElementById("payment-receipt-line");
   var paymentReceiptAmount = document.getElementById("payment-receipt-amount");
   var paymentReceiptNote = document.getElementById("payment-receipt-note");
+  var paymentReceiptDiscount = document.getElementById("payment-receipt-discount");
   var paymentTotal = document.getElementById("payment-total");
   var participantCounter = document.getElementById("participant-counter");
   var participantTitle = document.getElementById("participant-step-title");
@@ -505,25 +519,55 @@
   }
 
   // js/pricing.js
+  var lastPromoKey = "";
+  function playFade(elements) {
+    for (const el of elements) {
+      el.classList.remove("promo-fade");
+      void el.offsetWidth;
+      el.classList.add("promo-fade");
+      el.addEventListener("animationend", () => el.classList.remove("promo-fade"), { once: true });
+    }
+  }
+  function setDiscountLine(el, text) {
+    el.textContent = text;
+    el.classList.toggle("is-on", Boolean(text));
+  }
   function updatePriceDisplay() {
+    const promo = getPromo(state.promoCode);
+    const promoKey = promo ? promo.code : "";
+    const promoChanged = promoKey !== lastPromoKey;
+    lastPromoKey = promoKey;
     const tier = getPriceTier(/* @__PURE__ */ new Date());
     const ticketCount = state.participants.length;
-    const priceEach = formatUsd(tier.price);
-    const total = formatUsd(tier.price * ticketCount);
+    const subtotal = tier.price * ticketCount;
+    const orderDiscount = promo ? Math.min(promo.discount, subtotal) : 0;
+    const total = subtotal - orderDiscount;
+    const totalText = formatUsd(total);
     const lineText = `Race Entry \xD7 ${ticketCount}`;
-    const noteText = `${tier.name} price \xB7 ${priceEach} each`;
-    ticketTierName.textContent = tier.name;
-    ticketPrice.textContent = priceEach;
+    const noteText = `${tier.name} price \xB7 ${formatUsd(tier.price)} each`;
+    const discountText = promo ? `Referral code applied \u2212${formatUsd(orderDiscount)}` : "";
+    ticketTierName.textContent = `${tier.name} price`;
+    ticketPrice.textContent = formatUsd(tier.price);
     ticketsReceiptLine.textContent = lineText;
-    ticketsTotal.textContent = total;
+    ticketsTotal.textContent = totalText;
     reviewReceiptLine.textContent = lineText;
-    reviewReceiptAmount.textContent = total;
+    reviewReceiptAmount.textContent = formatUsd(subtotal);
     reviewReceiptNote.textContent = noteText;
-    reviewTotal.textContent = total;
+    setDiscountLine(reviewReceiptDiscount, discountText);
+    reviewTotal.textContent = totalText;
     paymentReceiptLine.textContent = lineText;
-    paymentReceiptAmount.textContent = total;
+    paymentReceiptAmount.textContent = formatUsd(subtotal);
     paymentReceiptNote.textContent = noteText;
-    paymentTotal.textContent = total;
+    setDiscountLine(paymentReceiptDiscount, discountText);
+    paymentTotal.textContent = totalText;
+    if (promoChanged) {
+      playFade([
+        reviewReceiptDiscount,
+        reviewTotal,
+        paymentReceiptDiscount,
+        paymentTotal
+      ]);
+    }
   }
 
   // js/tickets.js
@@ -821,6 +865,17 @@
     fillFormFromParticipant(state.participants[0]);
     showScreen("participants");
   });
+  function applyPromoCode() {
+    state.promoCode = promoInput.value;
+    updatePriceDisplay();
+  }
+  promoApply.addEventListener("click", applyPromoCode);
+  promoInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      applyPromoCode();
+    }
+  });
   stepperItems.forEach((item) => {
     item.querySelector(".stepper-btn").addEventListener("click", () => {
       const stepNumber = Number(item.dataset.topStep);
@@ -928,10 +983,16 @@
       serializedFields.appendChild(input);
     }
     const tier = getPriceTier(/* @__PURE__ */ new Date());
+    const promo = getPromo(state.promoCode);
+    const subtotal = tier.price * state.participants.length;
+    const discount = promo ? Math.min(promo.discount, subtotal) : 0;
+    const totalPrice = Math.round((subtotal - discount) * 100) / 100;
     addHiddenInput("ticket_count", state.participants.length);
     addHiddenInput("price_tier", tier.name);
     addHiddenInput("price_per_ticket", tier.price);
-    addHiddenInput("total_price", tier.price * state.participants.length);
+    addHiddenInput("total_price", totalPrice);
+    addHiddenInput("promo_code", promo ? promo.code : "");
+    addHiddenInput("discount", discount);
     state.participants.forEach((participant, index) => {
       Object.keys(participant).forEach((key) => {
         addHiddenInput(`participants[${index}][${key}]`, participant[key]);

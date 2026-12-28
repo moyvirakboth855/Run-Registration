@@ -162,33 +162,34 @@
           <!-- Step 1: Tickets -->
           <section class="screen" data-screen="tickets">
             <h2 class="step-title">How many tickets?</h2>
-            <p class="step-help">Choose 10K race entry for each participant you want to register.</p>
 
             <div class="ticket-card">
-              <div class="ticket-info">
-                <strong>Race Ticket</strong>
-                <span>Fuel 10 · Edition 2 · Sunday 28 March 2027</span>
+              <div class="ticket-top">
+                <div class="ticket-info">
+                  <strong>Single Race Ticket</strong>
+                  <span>Fuel 10 · Edition 2</span>
+                </div>
+                <div class="qty-control">
+                  <button
+                    type="button"
+                    id="ticket-minus"
+                    class="qty-btn"
+                    aria-label="Decrease tickets"
+                    disabled
+                  >
+                    −
+                  </button>
+                  <span class="qty-value" id="ticket-count" aria-live="polite">1</span>
+                  <button type="button" id="ticket-plus" class="qty-btn" aria-label="Increase tickets">+</button>
+                </div>
               </div>
-              <div class="ticket-price">
+              <div class="ticket-price-row">
                 <span class="ticket-tier" id="ticket-tier-name"></span>
                 <strong class="ticket-amount" id="ticket-price"></strong>
               </div>
-              <div class="qty-control">
-                <button
-                  type="button"
-                  id="ticket-minus"
-                  class="qty-btn"
-                  aria-label="Decrease tickets"
-                  disabled
-                >
-                  −
-                </button>
-                <span class="qty-value" id="ticket-count" aria-live="polite">1</span>
-                <button type="button" id="ticket-plus" class="qty-btn" aria-label="Increase tickets">+</button>
-              </div>
             </div>
 
-            <p class="field-hint">Up to 10 participants per registration.</p>
+            <p class="field-hint">Up to 5 participants per registration.</p>
 
             <div class="receipt-inline" aria-live="polite">
               <span id="tickets-receipt-line">Race Entry × 1</span>
@@ -416,6 +417,17 @@
                 <span id="review-receipt-amount">$19</span>
               </div>
               <p class="receipt-note" id="review-receipt-note">Early price · $19 each</p>
+              <p class="receipt-discount" id="review-receipt-discount" aria-live="polite"></p>
+              <div class="promo-row">
+                <input
+                  type="text"
+                  id="promo-input"
+                  placeholder="Referral code"
+                  autocomplete="off"
+                  aria-label="Referral code"
+                />
+                <button type="button" id="promo-apply" class="btn-secondary">Apply</button>
+              </div>
               <div class="receipt-row receipt-total">
                 <span>Total</span>
                 <strong id="review-total">$19</strong>
@@ -470,6 +482,7 @@
                 <span id="payment-receipt-amount">$19</span>
               </div>
               <p class="receipt-note" id="payment-receipt-note">Early price · $19 each</p>
+              <p class="receipt-discount" id="payment-receipt-discount" aria-live="polite"></p>
               <div class="receipt-row receipt-total">
                 <span>Total</span>
                 <strong id="payment-total">$19</strong>

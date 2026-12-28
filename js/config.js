@@ -3,7 +3,7 @@
 // No imports: every other module may import from here.
 // ======================================================================
 
-export const MAX_TICKETS = 10;
+export const MAX_TICKETS = 5;
 export const WAIVER_ERROR_MESSAGE =
   "Please agree to the race rules and waiver before proceeding to payment.";
 export const SUBSTEP_TITLES = ["Personal details", "Race category", "Race kit", "Emergency contact"];
@@ -14,6 +14,11 @@ export const PRICE_TIERS = [
   { name: "Early", price: 19, endDate: "2027-01-31" },
   { name: "Regular", price: 22, endDate: "2027-03-15" },
   { name: "Late", price: 25, endDate: "2027-03-27" }
+];
+
+// Promo codes: fixed USD amount off each ticket.
+export const PROMO_CODE = [
+  { code: "both168", discount: 2 }
 ];
 
 export const NATIONALITIES = [

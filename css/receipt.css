@@ -59,6 +59,40 @@
   font-weight: 600;
 }
 
+/* Discount line: its height is always reserved so the receipt box
+   does not grow when a code is applied. */
+.receipt-discount {
+  margin: 4px 0 0;
+  min-height: 1.4em;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--green);
+  visibility: hidden;
+}
+
+.receipt-discount.is-on { visibility: visible; }
+
+.promo-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.promo-row input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 40px;
+  font-size: 13.5px;
+}
+
+.promo-row .btn-secondary {
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 16px;
+}
+
 .receipt-total strong {
   font-size: 19px;
   color: var(--green);

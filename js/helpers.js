@@ -1,11 +1,19 @@
 // ======================================================================
 // Pure helpers: no DOM access, so they can also be tested with Node.
 // ======================================================================
+import { PRICE_TIERS, PROMO_CODE } from "./config.js";
 
-import { PRICE_TIERS } from "./config.js";
-
+/** "$19" or "$17.10" — whole dollars stay clean, cents get two digits. */
 export function formatUsd(amount) {
-  return `$${amount}`;
+  const value = Math.round(amount * 100) / 100;
+  return `$${Number.isInteger(value) ? value : value.toFixed(2)}`;
+}
+
+/** Matching promo entry for a typed code (case-insensitive), or null. */
+export function getPromo(rawCode) {
+  const code = String(rawCode || "").trim().toUpperCase();
+  if (!code) return null;
+  return PROMO_CODE.find((promo) => promo.code.toUpperCase() === code) || null;
 }
 
 /** Format a Date as "YYYY-MM-DD" in the user's local time. */

@@ -37,7 +37,8 @@ export const state = {
   currentScreen: "tickets",
   currentParticipantIndex: 0,
   currentSubstep: 0,
-  editingFromReview: false
+  editingFromReview: false,
+  promoCode: ""
 };
 
 // Today as "YYYY-MM-DD" in the user's local time. Also used to limit DOB.

@@ -17,6 +17,8 @@ export const ticketMinus = document.getElementById("ticket-minus");
 export const ticketPlus = document.getElementById("ticket-plus");
 export const ticketCountEl = document.getElementById("ticket-count");
 export const ticketsNext = document.getElementById("tickets-next");
+export const promoInput = document.getElementById("promo-input");
+export const promoApply = document.getElementById("promo-apply");
 
 // Price / receipt elements
 export const ticketTierName = document.getElementById("ticket-tier-name");
@@ -27,11 +29,13 @@ export const ticketsTotal = document.getElementById("tickets-total");
 export const reviewReceiptLine = document.getElementById("review-receipt-line");
 export const reviewReceiptAmount = document.getElementById("review-receipt-amount");
 export const reviewReceiptNote = document.getElementById("review-receipt-note");
+export const reviewReceiptDiscount = document.getElementById("review-receipt-discount");
 export const reviewTotal = document.getElementById("review-total");
 
 export const paymentReceiptLine = document.getElementById("payment-receipt-line");
 export const paymentReceiptAmount = document.getElementById("payment-receipt-amount");
 export const paymentReceiptNote = document.getElementById("payment-receipt-note");
+export const paymentReceiptDiscount = document.getElementById("payment-receipt-discount");
 export const paymentTotal = document.getElementById("payment-total");
 
 // Participant screen navigation
