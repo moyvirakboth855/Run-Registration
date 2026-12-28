@@ -42,29 +42,6 @@ body {
 }
 
 
-/* File-protocol notice (ES modules need an HTTP server) */
-
-.file-protocol-hint {
-  max-width: 700px;
-  margin: 0 auto 24px;
-  padding: 10px 14px;
-  border-left: 3px solid var(--brand-gold-text);
-  border-radius: 0 6px 6px 0;
-  background: #fdf9ee;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--text-soft);
-  text-align: center;
-}
-
-.file-protocol-hint code {
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: #f1e7d0;
-  font-size: 12.5px;
-  color: var(--text);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

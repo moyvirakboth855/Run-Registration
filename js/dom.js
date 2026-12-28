@@ -3,7 +3,7 @@
 // Module scripts are deferred, so the HTML is already parsed here.
 // ======================================================================
 
-export const form = document.getElementById("newyearrun-registration-form");
+export const form = document.getElementById("fuel10-registration-form");
 export const screens = Array.from(document.querySelectorAll(".screen"));
 export const stepperItems = Array.from(document.querySelectorAll(".stepper-item"));
 export const railFill = document.getElementById("stepper-rail-fill");

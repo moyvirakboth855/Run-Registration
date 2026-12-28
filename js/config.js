@@ -1,5 +1,5 @@
 // ======================================================================
-// Shared settings for the New Year Run registration page.
+// Shared settings for the Fuel 10 registration page.
 // No imports: every other module may import from here.
 // ======================================================================
 
@@ -11,7 +11,9 @@ export const SCREEN_STEPS = { tickets: 1, participants: 2, review: 3, payment: 4
 export const STEP_SCREENS = { 1: "tickets", 2: "participants", 3: "review", 4: "payment" };
 
 export const PRICE_TIERS = [
-  { name: "Regular", price: 25, endDate: "2026-12-30" }
+  { name: "Early", price: 19, endDate: "2027-01-31" },
+  { name: "Regular", price: 22, endDate: "2027-03-15" },
+  { name: "Late", price: 25, endDate: "2027-03-27" }
 ];
 
 export const NATIONALITIES = [

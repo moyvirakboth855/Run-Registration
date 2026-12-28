@@ -1,0 +1,13 @@
+{
+  "name": "run-registration",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend prototype of a 10K run registration flow (tickets → participants → review → payment).",
+  "scripts": {
+    "build": "esbuild js/app.js --bundle --format=iife --target=es2020 --banner:js='/* Generated from js/*.js by `npm run build` — do not edit directly. */' --outfile=js/app.bundle.js",
+    "watch": "npm run build -- --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
