@@ -79,6 +79,18 @@ document.querySelectorAll(".error-msg").forEach((el) => {
   el.setAttribute("aria-live", "polite");
 });
 
+// Logo files are kept out of the public repo, so on GitHub Pages the images
+// cannot load: hide them instead of showing a broken-image icon.
+document.querySelectorAll(".brand-wordmark, .brand-footer img").forEach((image) => {
+  const hide = () => image.classList.add("is-missing");
+
+  if (image.complete && image.naturalWidth === 0) {
+    hide();
+  } else {
+    image.addEventListener("error", hide);
+  }
+});
+
 // ======================================================================
 // Header spotlight: a soft glow follows the pointer over the hero.
 // ======================================================================

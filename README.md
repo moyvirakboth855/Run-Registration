@@ -83,6 +83,20 @@ Quiet, standard-first improvements — no extra chrome:
 - Required fields: the asterisk is marked for screen readers, with ".sr-only" "(required)" text.
 - Continue stays disabled until the step can actually proceed (name typed, at least one ticket).
 
+## Live site (GitHub Pages)
+
+Deployed from the `main` branch root: <https://moyvirakboth855.github.io/Run-Registration/>
+
+- GitHub Pages serves the repo as-is, so nothing is built in CI: `js/app.bundle.js` and the CSS
+  must be committed (run `npm run build` after touching `js/*.js`).
+- `.gitignore` ignores everything under `asset/` except `asset/optimized/nagas-start.jpg`, so the
+  public repo carries the code and the finish-line photo only. Logos, the Ashcroft font files,
+  the favicon and the kit/dance photos stay local — on Pages the page hides the missing logos
+  (`.is-missing`) and headings fall back to Arial Black.
+- `.nojekyll` at the repo root stops GitHub's Jekyll pass so files are served verbatim.
+- The form still posts to `/register`. On Pages that endpoint does not exist — the checkout is a
+  front-end prototype until NEAK's backend is connected.
+
 ## Run it
 
 Open `index.html` directly in a browser (double-click) — no web server needed.

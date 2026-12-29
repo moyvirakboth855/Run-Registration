@@ -1013,6 +1013,14 @@
   document.querySelectorAll(".error-msg").forEach((el) => {
     el.setAttribute("aria-live", "polite");
   });
+  document.querySelectorAll(".brand-wordmark, .brand-footer img").forEach((image) => {
+    const hide = () => image.classList.add("is-missing");
+    if (image.complete && image.naturalWidth === 0) {
+      hide();
+    } else {
+      image.addEventListener("error", hide);
+    }
+  });
   var brandHeader = document.getElementById("brand-header");
   if (brandHeader && window.matchMedia("(hover: hover)").matches) {
     brandHeader.addEventListener(

@@ -52,6 +52,12 @@
     drop-shadow(0 0 46px rgba(206, 220, 0, 0.2));
 }
 
+/* Logo files are not published — hide the image rather than a broken icon. */
+.brand-wordmark.is-missing,
+.brand-footer img.is-missing {
+  display: none;
+}
+
 /* EDITION 2 between two short rules, letters glowing yellow. */
 .brand-edition {
   display: flex;
