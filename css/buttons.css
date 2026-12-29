@@ -19,15 +19,13 @@
 
 .btn-primary {
   border: 1.5px solid var(--cta-border);
-  background-color: var(--yellow);
-  background-image: linear-gradient(180deg, #dbe82a 0%, var(--yellow) 100%);
+  background: var(--yellow);
   color: var(--cta-fg);
   box-shadow: var(--cta-shadow);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--cta-hover-bg);
-  background-image: linear-gradient(180deg, #e4f035 0%, #d9e71a 100%);
+  background: var(--cta-hover-bg);
   border-color: var(--cta-hover-bg);
 }
 

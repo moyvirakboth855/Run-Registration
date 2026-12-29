@@ -6,11 +6,8 @@
   padding: 28px 30px 30px;
   border: 1px solid #1e4b3c;
   border-radius: 18px;
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgba(0, 122, 96, 0.26), transparent 55%),
-    radial-gradient(80% 60% at 0% 100%, rgba(206, 220, 0, 0.07), transparent 60%),
-    linear-gradient(180deg, #102e24 0%, #0b211a 46%, #081a14 80%, #081a14 100%);
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.42), 0 0 70px rgba(0, 122, 96, 0.2);
+  background: linear-gradient(180deg, #102e24 0%, #0b211a 46%, #081a14 80%, #081a14 100%);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
 }
 
 .panel > * {
@@ -50,7 +47,7 @@
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--text);
-  text-shadow: 0 0 18px rgba(206, 220, 0, 0.22), 0 0 42px rgba(0, 122, 96, 0.35);
+  text-shadow: 0 0 20px rgba(206, 220, 0, 0.18);
 }
 
 .step-title::after {
@@ -60,8 +57,7 @@
   height: 4px;
   margin-top: 10px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--yellow), #7fb241);
-  box-shadow: 0 0 14px rgba(206, 220, 0, 0.55), 0 0 30px rgba(206, 220, 0, 0.25);
+  background: var(--yellow);
 }
 
 .step-help {
@@ -127,7 +123,7 @@
 }
 
 .ticket-card.is-active::after {
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26), 0 0 24px rgba(206, 220, 0, 0.16);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
 }
 
 .ticket-main {
@@ -180,7 +176,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
-  box-shadow: 0 0 16px rgba(206, 220, 0, 0.42);
+  box-shadow: 0 0 10px rgba(206, 220, 0, 0.28);
 }
 
 .ticket-badge:empty { display: none; }

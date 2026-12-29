@@ -12,20 +12,22 @@ per registration.
 Dark forest-green theme that matches [neaksport.com](https://neaksport.com/), lifted off pure
 black so it stays dark but easy on the eyes:
 
-- Page `#0C231C` with green/lime radial glows, dark panel stage (`#102E24 → #081A14` gradient plus
-  a green top-right glow and lime bottom-left glow) with a single soft glow orb drifting in the
-  corner (pure CSS radial gradient, no image), headline text in ivory `#F5F2E8` with a green/yellow
-  neon text-shadow
-- The form itself sits on **white, eye-friendly cards** (`#FFFFFF` fading to a barely-there light
-  green `#F2F9EE`, deep racing-green text `#073C35`, light `#E6E2D5` borders) — a light sheet
-  inside the dark stage
-- Energy Yellow `#CEDC00` — primary action, EDITION 2, the SAVE pill, glow orb, step-title and
-  panel halo. The Continue button itself is flat and minimal (soft yellow gradient, 1px shadow,
-  no glow); the glows stay on the dark stage around the form
+- Page `#0C231C` with one soft green glow at the top, dark panel stage (`#102E24 → #081A14`
+  single linear gradient) with a single soft glow orb drifting in the corner (pure CSS, no image),
+  headline text in ivory `#F5F2E8` with a faint yellow text-shadow. Gradients are kept few and
+  quiet — one gradient per surface, no stacked radial washes
+- The form itself sits on **white, eye-friendly cards** (`#FFFFFF` fading to `#FBFDF7`, deep
+  racing-green text `#073C35`, light `#E6E2D5` borders) — a light sheet inside the dark stage
+- Energy Yellow `#CEDC00` — primary action, EDITION 2, the SAVE pill, glow orb and step-title.
+  The Continue button is flat yellow (1px shadow, no gradient, no glow); the glows stay on the
+  dark stage around the form
 - Racing Green `#00594F` — primary actions, prices and focus rings **on the white cards**
 - Heritage Gold `#C6A45C` — small-caps labels (`NEAK SPORT PRESENTS`, section eyebrows) and the medal
 - Ivory `#F5F2E8` text on the dark stage, muted `#A8B8B1` hints; on white cards muted `#5F6E68`,
   error `#C62828`
+- Date of birth is a native date picker that draws its own calendar glyph inside the field (the
+  native indicator is transparent and confined to the field), so nothing sticks out of the box on
+  phones; tapping anywhere opens the calendar.
 - The Elite/Open category box is minimal and quiet: **Open** sits on white with a faint green wash
   and deep-green value; **Elite** keeps the white base but adds a translucent racing-green tint,
   green border and green type (no heavy fill). **Race details** uses the same dark gradient language
@@ -174,7 +176,7 @@ js/
   row clipped by the panel's rounded corners) so there is no separate block behind the button.
 - Tickets: each card is a perforated ticket (main body + qty stub, dashed tear line, cut notches);
   mobile stacks the stub under the body with a horizontal tear line.
-- Race details: expands to six stacked facts — gold uppercase labels, ivory values, race day glowing
+- Race details: expands to six stacked facts — gold uppercase labels, ivory values, race day highlighted
   yellow, gold tick on the race-day row.
 - Mobile (390px): single column, 46px +/- buttons, 54px action buttons, sticky action row, no
   sideways scroll; Race details and the size chart stay readable at 320–360px.

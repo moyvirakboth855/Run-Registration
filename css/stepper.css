@@ -24,8 +24,7 @@
   display: block;
   width: 0;
   height: 100%;
-  background: linear-gradient(90deg, var(--yellow), #7fb241);
-  box-shadow: 0 0 12px rgba(206, 220, 0, 0.35);
+  background: var(--yellow);
   transition: width 0.25s ease;
 }
 
@@ -109,7 +108,7 @@
   border-color: var(--yellow);
   background: var(--yellow);
   color: var(--page);
-  box-shadow: 0 0 0 4px rgba(206, 220, 0, 0.16), 0 0 18px rgba(206, 220, 0, 0.35);
+  box-shadow: 0 0 0 4px rgba(206, 220, 0, 0.14);
 }
 
 .stepper-item.is-done .stepper-dot {

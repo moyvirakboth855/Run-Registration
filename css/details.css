@@ -5,12 +5,8 @@
   overflow: hidden;
   border: 1px solid #1e4b3c;
   border-radius: 14px;
-  background-color: #0b211a;
-  background-image:
-    radial-gradient(90% 80% at 100% 0%, rgba(0, 122, 96, 0.24), transparent 60%),
-    radial-gradient(70% 70% at 0% 100%, rgba(206, 220, 0, 0.08), transparent 65%),
-    linear-gradient(180deg, #102e24 0%, #0b211a 55%, #081a14 100%);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.34), 0 0 40px rgba(0, 122, 96, 0.13);
+  background: linear-gradient(180deg, #102e24 0%, #0b211a 55%, #081a14 100%);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
 }
 
 .race-details > summary {
@@ -38,7 +34,6 @@
   font-weight: 400;
   line-height: 1;
   color: var(--yellow);
-  text-shadow: 0 0 14px rgba(206, 220, 0, 0.45);
 }
 
 .race-details[open] > summary::after { content: "−"; }
