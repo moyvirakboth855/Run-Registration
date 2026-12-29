@@ -28,6 +28,7 @@ Thumbs.db
 asset/*
 !asset/optimized/
 fuel10/
+RAYU.md
 
 # Logs
 *.log
