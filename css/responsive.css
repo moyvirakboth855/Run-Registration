@@ -1,58 +1,152 @@
-/* Responsive */
+/* Mobile-oriented layout: thumb-friendly controls, full-width cards,
+   compact header, and a sticky action row at the bottom of the screen. */
 
-@media (max-width: 560px) {
-  .page { padding: 0 14px 40px; }
+@media (max-width: 768px) {
+  .page { padding: 0 14px calc(28px + env(safe-area-inset-bottom, 0px)); }
 
-  .brand-header { padding-top: 18px; }
-  .brand-mark { font-size: 27px; }
-  .brand-slogan { font-size: 11px; }
+  .brand-header {
+    margin-top: 12px;
+    padding: 18px 14px 16px;
+    border-radius: 14px;
+  }
 
-  .event-facts li { padding: 8px 9px; }
-  .event-facts span { font-size: 10px; }
-  .event-facts strong { font-size: 12.5px; }
-  .event-facts small { font-size: 11px; }
+  .brand-wordmark { width: min(240px, 84%); }
+  .brand-edition { font-size: 11px; letter-spacing: 0.26em; }
 
-  .checkout-progress { margin: 20px auto 16px; }
+  .checkout-progress { margin: 16px auto 12px; }
 
-  .stepper-label { font-size: 11.5px; }
+  .stepper-dot {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .stepper-rail { top: 15px; }
+
+  .stepper-label { font-size: 9px; letter-spacing: 0.09em; }
 
   .panel {
-    padding: 20px 16px 0;
+    padding: 20px 14px 0;
+    border-radius: 14px;
   }
+
+  .glow-orb {
+    top: -34px;
+    right: -30px;
+    width: 128px;
+    height: 128px;
+  }
+
+  .step-title { font-size: 22px; }
+  .step-title::after { margin-top: 8px; }
+  .step-help { margin: 8px 0 16px; font-size: 13.5px; }
 
   .field-row {
     grid-template-columns: 1fr;
     gap: 0;
   }
 
+  .substep { padding: 16px 14px 2px; border-radius: 14px; }
+
+  /* Tickets stack: main body on top, perforated stub below. */
+  .ticket-card {
+    --stub-h: 80px;
+    --notch-r: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 16px;
+  }
+
+  .ticket-card::before {
+    -webkit-mask-image:
+      radial-gradient(circle var(--notch-r) at 0 calc(100% - var(--stub-h)), transparent 98%, #000 100%),
+      radial-gradient(circle var(--notch-r) at 100% calc(100% - var(--stub-h)), transparent 98%, #000 100%);
+    mask-image:
+      radial-gradient(circle var(--notch-r) at 0 calc(100% - var(--stub-h)), transparent 98%, #000 100%),
+      radial-gradient(circle var(--notch-r) at 100% calc(100% - var(--stub-h)), transparent 98%, #000 100%);
+  }
+
+  .ticket-main { padding: 16px 16px 14px 18px; gap: 6px; }
+  .ticket-title { font-size: 19px; }
+  .ticket-amount { font-size: 24px; }
+  .ticket-stub { min-height: var(--stub-h); padding: 12px 16px; }
+
+  .ticket-perf {
+    top: auto;
+    right: 14px;
+    bottom: var(--stub-h);
+    left: 14px;
+    width: auto;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, rgba(0, 89, 79, 0.3) 0 5px, transparent 5px 10px);
+  }
+
+  .qty-btn { width: 46px; height: 46px; font-size: 22px; }
+  .qty-value { font-size: 19px; }
+
   .segmented.size-grid { grid-template-columns: repeat(3, 1fr); }
+  .choice-btn { height: 50px; }
 
   .rv-grid { grid-template-columns: 1fr; }
 
-  .ticket-card {
-    padding: 16px;
-  }
+  .size-guide { padding: 13px 12px 14px; }
+  .size-row { grid-template-columns: 34px repeat(3, minmax(0, 1fr)); font-size: 11px; }
+  .size-row > span { padding: 9px 4px; }
+  .size-row-size { font-size: 13px; }
 
-  .qty-control { margin-left: auto; }
+  .receipt-inline,
+  .receipt-box,
+  .waiver-box,
+  .payment-slot,
+  .review-card { border-radius: 12px; }
 
   .review-card-head { padding: 9px 8px 9px 14px; }
 
+  .event-facts li { padding: 11px 14px 12px; }
+  .event-facts span { font-size: 9px; }
+  .event-facts strong { font-size: 14px; }
+  .event-facts li:first-child strong { font-size: 15px; }
+  .event-facts small { font-size: 11.5px; }
+
+  .brand-footer img { width: min(160px, 55%); }
+
+  /* The action row doubles as the bottom edge of the panel: it shares the
+     panel's final colour and is clipped by the panel's rounded corners, so
+     there is no separate block — the gradient runs straight into it. */
   .nav-row {
     position: sticky;
     bottom: 0;
     z-index: 10;
-    margin: 20px -16px 0;
-    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-    background: var(--surface);
-    border-top: 1px solid var(--line);
+    margin: 10px -14px 0;
+    padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, rgba(8, 26, 20, 0) 0%, #081a14 42%);
   }
 
-  .nav-row.split { grid-template-columns: 100px minmax(0, 1fr); }
+  .nav-row > .btn-primary { min-width: 150px; }
 
   .btn-primary,
   .btn-secondary {
-    height: 48px;
-    padding: 0 14px;
+    height: 54px;
+    padding: 0 16px;
+    font-size: 14.5px;
   }
 }
 
+/* Small phones: trim type again, keep the action button easy to hit. */
+@media (max-width: 420px) {
+  .step-title { font-size: 20px; }
+  .ticket-main { padding: 14px 14px 12px 16px; }
+  .ticket-title { font-size: 18px; }
+  .ticket-amount { font-size: 22px; }
+  .size-row { font-size: 10.5px; }
+  .size-row > span { padding: 9px 3px; }
+  .size-row-head { font-size: 9px; }
+  .nav-row > .btn-primary { min-width: 132px; }
+}
+
+/* Narrow phones: drop the chest column so height/weight stay full size,
+   and tighten stepper labels so "Participants" never truncates. */
+@media (max-width: 389px) {
+  .size-row { grid-template-columns: 36px repeat(2, minmax(0, 1fr)); }
+  .size-row > span:nth-child(4) { display: none; }
+  .stepper-label { font-size: 8px; letter-spacing: 0.04em; }
+}

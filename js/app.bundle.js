@@ -1,7 +1,7 @@
 /* Generated from js/*.js by `npm run build` — do not edit directly. */
 (() => {
   // js/config.js
-  var MAX_TICKETS = 5;
+  var MAX_PARTICIPANTS = 5;
   var WAIVER_ERROR_MESSAGE = "Please agree to the race rules and waiver before proceeding to payment.";
   var SUBSTEP_TITLES = ["Personal details", "Race category", "Race kit", "Emergency contact"];
   var SCREEN_STEPS = { tickets: 1, participants: 2, review: 3, payment: 4 };
@@ -11,9 +11,22 @@
     { name: "Regular", price: 22, endDate: "2027-03-15" },
     { name: "Late", price: 25, endDate: "2027-03-27" }
   ];
+  var TICKET_TYPES = {
+    single: { name: "Single Race Ticket", short: "Single", entries: 1 },
+    double: { name: "Double Race Ticket", short: "Double", entries: 2, price: 36 }
+  };
+  var SIZE_CHART = [
+    { size: "XS", height: [150, 160], weight: [42, 52], chest: [80, 88] },
+    { size: "S", height: [158, 168], weight: [50, 60], chest: [86, 94] },
+    { size: "M", height: [166, 175], weight: [58, 70], chest: [92, 100] },
+    { size: "L", height: [173, 182], weight: [68, 80], chest: [98, 108] },
+    { size: "XL", height: [180, 188], weight: [78, 92], chest: [106, 116] },
+    { size: "2XL", height: [186, 196], weight: [90, 105], chest: [114, 124] }
+  ];
   var PROMO_CODE = [
     { code: "both168", discount: 2 }
   ];
+  var HIDDEN_NATIONALITIES = ["Thai"];
   var NATIONALITIES = [
     "Cambodian",
     "Chinese",
@@ -130,6 +143,8 @@
       time_sec: "",
       best_10k_time: "",
       race_category: "open",
+      ticket_type: "single",
+      pair_id: null,
       shirt_size: "",
       team: "None",
       emergency_name: "",
@@ -138,7 +153,11 @@
     };
   }
   var state = {
-    participants: [createEmptyParticipant()],
+    participants: [],
+    // How many tickets of each type the order contains.
+    tickets: { single: 0, double: 0 },
+    // Numbers the runner pairs ("double" tickets) 1, 2, 3...
+    nextPairId: 1,
     // Which top-level screens the user is allowed to click back to.
     visited: { tickets: true, participants: false, review: false, payment: false },
     currentScreen: "tickets",
@@ -154,11 +173,19 @@
     const field = document.getElementById(fieldId);
     const errorEl = document.getElementById(`err-${fieldId}`);
     if (field) {
+      const hasError = Boolean(message);
       const hiddenGroup = field.type === "hidden" ? field.closest(".field")?.querySelector(".segmented") : null;
       if (hiddenGroup) {
-        hiddenGroup.classList.toggle("invalid", Boolean(message));
+        hiddenGroup.classList.toggle("invalid", hasError);
+        hiddenGroup.setAttribute("aria-describedby", hasError ? errorEl.id : "");
       } else {
-        field.classList.toggle("invalid", Boolean(message));
+        field.classList.toggle("invalid", hasError);
+        field.setAttribute("aria-invalid", hasError ? "true" : "false");
+        if (hasError) {
+          field.setAttribute("aria-describedby", errorEl.id);
+        } else {
+          field.removeAttribute("aria-describedby");
+        }
       }
     }
     if (errorEl) {
@@ -208,15 +235,12 @@
   var participantsScreen = document.querySelector('.screen[data-screen="participants"]');
   var substeps = Array.from(document.querySelectorAll(".substep"));
   var subSegs = Array.from(document.querySelectorAll(".sub-seg"));
-  var ticketMinus = document.getElementById("ticket-minus");
-  var ticketPlus = document.getElementById("ticket-plus");
-  var ticketCountEl = document.getElementById("ticket-count");
+  var ticketCards = Array.from(document.querySelectorAll(".ticket-card"));
   var ticketsNext = document.getElementById("tickets-next");
   var promoInput = document.getElementById("promo-input");
   var promoApply = document.getElementById("promo-apply");
-  var ticketTierName = document.getElementById("ticket-tier-name");
-  var ticketPrice = document.getElementById("ticket-price");
-  var ticketsReceiptLine = document.getElementById("tickets-receipt-line");
+  var ticketsReceipt = document.getElementById("tickets-receipt");
+  var ticketsReceiptLines = document.getElementById("tickets-receipt-lines");
   var ticketsTotal = document.getElementById("tickets-total");
   var reviewReceiptLine = document.getElementById("review-receipt-line");
   var reviewReceiptAmount = document.getElementById("review-receipt-amount");
@@ -251,6 +275,8 @@
   var genderHiddenInput = document.getElementById("gender");
   var shirtHiddenInput = document.getElementById("shirt_size");
   var waiverCheckbox = document.getElementById("waiver_agreed");
+  var shirtOptions = document.getElementById("shirt-options");
+  var sizeRows = document.getElementById("size-rows");
   var nationalityCombo = document.getElementById("nationality-combo");
   var nationalityInput = document.getElementById("nationality");
   var nationalityToggle = document.getElementById("nationality-toggle");
@@ -322,7 +348,7 @@
   // js/nationality.js
   function renderNationalityOptions(filterText = "") {
     const query = filterText.trim().toLowerCase();
-    const matches = query ? NATIONALITIES.filter((name) => name.toLowerCase().includes(query)) : NATIONALITIES;
+    const matches = query ? NATIONALITIES.filter((name) => name.toLowerCase().includes(query)) : NATIONALITIES.filter((name) => !HIDDEN_NATIONALITIES.includes(name));
     nationalityMenu.innerHTML = "";
     if (matches.length === 0) {
       const hint = document.createElement("li");
@@ -518,8 +544,68 @@
     return isValid;
   }
 
+  // js/order.js
+  function ticketPrice(type, tier) {
+    return type === "double" ? TICKET_TYPES.double.price : tier.price;
+  }
+  function getOrderSummary() {
+    const tier = getPriceTier(/* @__PURE__ */ new Date());
+    const promo = getPromo(state.promoCode);
+    const singleQty = state.tickets.single;
+    const doubleQty = state.tickets.double;
+    const singlePrice = ticketPrice("single", tier);
+    const doublePrice = ticketPrice("double", tier);
+    const lines = [];
+    if (singleQty > 0) {
+      lines.push({
+        type: "single",
+        label: TICKET_TYPES.single.name,
+        qty: singleQty,
+        price: singlePrice,
+        amount: singleQty * singlePrice
+      });
+    }
+    if (doubleQty > 0) {
+      lines.push({
+        type: "double",
+        label: TICKET_TYPES.double.name,
+        qty: doubleQty,
+        price: doublePrice,
+        amount: doubleQty * doublePrice
+      });
+    }
+    const subtotal = lines.reduce((sum, line) => sum + line.amount, 0);
+    const orderDiscount = promo ? Math.min(promo.discount, subtotal) : 0;
+    const total = Math.round((subtotal - orderDiscount) * 100) / 100;
+    const noteParts = [];
+    if (singleQty > 0) {
+      noteParts.push(`${tier.name} price \xB7 ${formatUsd(singlePrice)} per Single`);
+    }
+    if (doubleQty > 0) {
+      noteParts.push(`Pair price \xB7 ${formatUsd(doublePrice)} for 2 runners`);
+    }
+    return {
+      tier,
+      promo,
+      singleQty,
+      doubleQty,
+      singlePrice,
+      doublePrice,
+      ticketCount: singleQty + doubleQty,
+      participantCount: state.participants.length,
+      lines,
+      subtotal,
+      orderDiscount,
+      total,
+      lineText: lines.map((line) => `${line.label} \xD7 ${line.qty}`).join(" \xB7 "),
+      noteText: noteParts.join(" \xB7 ")
+    };
+  }
+
   // js/pricing.js
   var lastPromoKey = "";
+  var visibleTicketTypes = /* @__PURE__ */ new Set();
+  var receiptWasVisible = false;
   function playFade(elements) {
     for (const el of elements) {
       el.classList.remove("promo-fade");
@@ -532,34 +618,75 @@
     el.textContent = text;
     el.classList.toggle("is-on", Boolean(text));
   }
+  function buildTicketReceipt(summary) {
+    const hasTickets = summary.ticketCount > 0;
+    ticketsReceipt.classList.toggle("hidden", !hasTickets);
+    if (!hasTickets) {
+      ticketsReceiptLines.innerHTML = "";
+      visibleTicketTypes = /* @__PURE__ */ new Set();
+      receiptWasVisible = false;
+      return;
+    }
+    ticketsReceiptLines.innerHTML = "";
+    const newRows = [];
+    for (const line of summary.lines) {
+      const row = document.createElement("div");
+      row.className = "receipt-line";
+      const label = document.createElement("span");
+      label.textContent = `${line.label} \xD7 ${line.qty}`;
+      const amount = document.createElement("span");
+      amount.textContent = formatUsd(line.amount);
+      row.appendChild(label);
+      row.appendChild(amount);
+      ticketsReceiptLines.appendChild(row);
+      if (!visibleTicketTypes.has(line.type)) {
+        newRows.push(row);
+      }
+    }
+    visibleTicketTypes = new Set(summary.lines.map((line) => line.type));
+    if (!receiptWasVisible) {
+      playFade([ticketsReceipt]);
+    } else if (newRows.length > 0) {
+      playFade(newRows);
+    }
+    receiptWasVisible = true;
+  }
   function updatePriceDisplay() {
-    const promo = getPromo(state.promoCode);
-    const promoKey = promo ? promo.code : "";
+    const summary = getOrderSummary();
+    const promoKey = summary.promo ? summary.promo.code : "";
     const promoChanged = promoKey !== lastPromoKey;
     lastPromoKey = promoKey;
-    const tier = getPriceTier(/* @__PURE__ */ new Date());
-    const ticketCount = state.participants.length;
-    const subtotal = tier.price * ticketCount;
-    const orderDiscount = promo ? Math.min(promo.discount, subtotal) : 0;
-    const total = subtotal - orderDiscount;
-    const totalText = formatUsd(total);
-    const lineText = `Race Entry \xD7 ${ticketCount}`;
-    const noteText = `${tier.name} price \xB7 ${formatUsd(tier.price)} each`;
-    const discountText = promo ? `Referral code applied \u2212${formatUsd(orderDiscount)}` : "";
-    ticketTierName.textContent = `${tier.name} price`;
-    ticketPrice.textContent = formatUsd(tier.price);
-    ticketsReceiptLine.textContent = lineText;
-    ticketsTotal.textContent = totalText;
-    reviewReceiptLine.textContent = lineText;
-    reviewReceiptAmount.textContent = formatUsd(subtotal);
-    reviewReceiptNote.textContent = noteText;
+    for (const card of ticketCards) {
+      const type = card.dataset.ticketType;
+      const tierEl = card.querySelector(".ticket-tier");
+      const amountEl = card.querySelector(".ticket-amount");
+      const badgeEl = card.querySelector(".ticket-badge");
+      if (type === "double") {
+        tierEl.textContent = "Pair price";
+        amountEl.textContent = formatUsd(summary.doublePrice);
+        if (badgeEl) {
+          const saved = summary.singlePrice * 2 - summary.doublePrice;
+          badgeEl.textContent = saved > 0 ? `Save ${formatUsd(saved)}` : "";
+        }
+      } else {
+        tierEl.textContent = `${summary.tier.name} price`;
+        amountEl.textContent = formatUsd(summary.singlePrice);
+      }
+      card.classList.toggle("is-active", state.tickets[type] > 0);
+    }
+    buildTicketReceipt(summary);
+    ticketsTotal.textContent = formatUsd(summary.total);
+    const discountText = summary.promo ? `Referral code applied \u2212${formatUsd(summary.orderDiscount)}` : "";
+    reviewReceiptLine.textContent = summary.lineText;
+    reviewReceiptAmount.textContent = formatUsd(summary.subtotal);
+    reviewReceiptNote.textContent = summary.noteText;
     setDiscountLine(reviewReceiptDiscount, discountText);
-    reviewTotal.textContent = totalText;
-    paymentReceiptLine.textContent = lineText;
-    paymentReceiptAmount.textContent = formatUsd(subtotal);
-    paymentReceiptNote.textContent = noteText;
+    reviewTotal.textContent = formatUsd(summary.total);
+    paymentReceiptLine.textContent = summary.lineText;
+    paymentReceiptAmount.textContent = formatUsd(summary.subtotal);
+    paymentReceiptNote.textContent = summary.noteText;
     setDiscountLine(paymentReceiptDiscount, discountText);
-    paymentTotal.textContent = totalText;
+    paymentTotal.textContent = formatUsd(summary.total);
     if (promoChanged) {
       playFade([
         reviewReceiptDiscount,
@@ -571,26 +698,93 @@
   }
 
   // js/tickets.js
-  function updateTicketUI() {
-    ticketCountEl.textContent = String(state.participants.length);
-    ticketMinus.disabled = state.participants.length <= 1;
-    ticketPlus.disabled = state.participants.length >= MAX_TICKETS;
-    updatePriceDisplay();
+  function quantityOf(type) {
+    return state.tickets[type];
   }
-  function setTicketCount(nextCount) {
+  function participantsIfAdd(type) {
+    return state.participants.length + TICKET_TYPES[type].entries;
+  }
+  function addTicket(type) {
+    if (participantsIfAdd(type) > MAX_PARTICIPANTS) return false;
+    const entries = TICKET_TYPES[type].entries;
+    const pairId = type === "double" ? state.nextPairId++ : null;
+    for (let i = 0; i < entries; i++) {
+      const participant = createEmptyParticipant();
+      participant.ticket_type = type;
+      participant.pair_id = pairId;
+      state.participants.push(participant);
+    }
+    state.tickets[type] += 1;
+    return true;
+  }
+  function removeTicket(type) {
+    if (quantityOf(type) <= 0) return false;
+    if (type === "double") {
+      const lastIndex = state.participants.map((p) => p.ticket_type).lastIndexOf("double");
+      const pairId = state.participants[lastIndex].pair_id;
+      for (let i = state.participants.length - 1; i >= 0; i--) {
+        const participant = state.participants[i];
+        if (participant.ticket_type === "double" && participant.pair_id === pairId) {
+          state.participants.splice(i, 1);
+        }
+      }
+    } else {
+      const lastIndex = state.participants.map((p) => p.ticket_type).lastIndexOf("single");
+      state.participants.splice(lastIndex, 1);
+    }
+    state.tickets[type] -= 1;
+    return true;
+  }
+  function changeTicket(type, delta) {
     syncCurrentParticipantFromForm();
-    if (nextCount < 1 || nextCount > MAX_TICKETS) return;
-    while (state.participants.length < nextCount) {
-      state.participants.push(createEmptyParticipant());
-    }
-    while (state.participants.length > nextCount) {
-      state.participants.pop();
-    }
-    if (state.currentParticipantIndex >= state.participants.length) {
-      state.currentParticipantIndex = state.participants.length - 1;
-    }
+    const changed = delta > 0 ? addTicket(type) : removeTicket(type);
+    if (!changed) return;
+    state.currentParticipantIndex = Math.max(
+      0,
+      Math.min(state.currentParticipantIndex, state.participants.length - 1)
+    );
     updateTicketUI();
-    fillFormFromParticipant(state.participants[state.currentParticipantIndex]);
+    const participant = state.participants[state.currentParticipantIndex];
+    if (participant) {
+      fillFormFromParticipant(participant);
+    }
+  }
+  function removeTicketAt(index) {
+    const participant = state.participants[index];
+    if (!participant) return false;
+    const type = participant.ticket_type === "double" ? "double" : "single";
+    const entries = TICKET_TYPES[type].entries;
+    if (state.participants.length <= entries) return false;
+    if (type === "double") {
+      const pairId = participant.pair_id;
+      for (let i = state.participants.length - 1; i >= 0; i--) {
+        const other = state.participants[i];
+        if (other.ticket_type === "double" && other.pair_id === pairId) {
+          state.participants.splice(i, 1);
+        }
+      }
+    } else {
+      state.participants.splice(index, 1);
+    }
+    state.tickets[type] -= 1;
+    state.currentParticipantIndex = Math.max(
+      0,
+      Math.min(state.currentParticipantIndex, state.participants.length - 1)
+    );
+    return true;
+  }
+  function updateTicketUI() {
+    for (const card of ticketCards) {
+      const type = card.dataset.ticketType;
+      const qty = card.querySelector(".qty-value");
+      const minus = card.querySelector('[data-dir="minus"]');
+      const plus = card.querySelector('[data-dir="plus"]');
+      qty.textContent = String(quantityOf(type));
+      minus.disabled = quantityOf(type) <= 0;
+      plus.disabled = participantsIfAdd(type) > MAX_PARTICIPANTS;
+    }
+    ticketsNext.disabled = state.participants.length === 0;
+    updatePriceDisplay();
   }
 
   // js/review.js
@@ -608,7 +802,7 @@
   function renderReview() {
     const multiple = state.participants.length > 1;
     reviewList.innerHTML = "";
-    reviewHelp.textContent = multiple ? "Check each participant and accept the race rules before payment." : "Check your details and accept the race rules before payment.";
+    reviewHelp.textContent = multiple ? "Almost there \u2014 check everyone, accept, then pay." : "Almost there \u2014 check, accept, then pay.";
     state.participants.forEach((participant, index) => {
       const card = document.createElement("article");
       card.className = "review-card";
@@ -623,6 +817,12 @@
       nameLabel.className = "review-name";
       nameLabel.textContent = participant.full_name || "\u2014";
       title.appendChild(idLabel);
+      if (participant.ticket_type === "double") {
+        const tag = document.createElement("span");
+        tag.className = "review-tag";
+        tag.textContent = TICKET_TYPES.double.short;
+        title.appendChild(tag);
+      }
       title.appendChild(nameLabel);
       const actions = document.createElement("div");
       actions.className = "review-actions";
@@ -636,13 +836,15 @@
         multiple ? `Edit participant ${index + 1}` : "Edit your details"
       );
       actions.appendChild(editButton);
-      if (multiple) {
+      const isPair = participant.ticket_type === "double";
+      if (multiple && TICKET_TYPES[isPair ? "double" : "single"].entries < state.participants.length) {
         const removeButton = document.createElement("button");
         removeButton.type = "button";
         removeButton.className = "btn-trash";
         removeButton.dataset.index = String(index);
-        removeButton.setAttribute("aria-label", `Remove participant ${index + 1}`);
-        removeButton.title = `Remove participant ${index + 1}`;
+        const removeLabel = isPair ? `Remove participant ${index + 1} and their pair` : `Remove participant ${index + 1}`;
+        removeButton.setAttribute("aria-label", removeLabel);
+        removeButton.title = removeLabel;
         removeButton.innerHTML = TRASH_ICON;
         actions.appendChild(removeButton);
       }
@@ -675,14 +877,58 @@
     });
   }
   function removeParticipant(index) {
-    if (state.participants.length <= 1) return;
-    state.participants.splice(index, 1);
-    if (state.currentParticipantIndex >= state.participants.length) {
-      state.currentParticipantIndex = state.participants.length - 1;
-    }
+    if (!removeTicketAt(index)) return;
     updateTicketUI();
     fillFormFromParticipant(state.participants[state.currentParticipantIndex]);
     renderReview();
+  }
+
+  // js/size.js
+  function rangeText([min, max], unit) {
+    return `${min}\u2013${max} ${unit}`;
+  }
+  function refreshRows() {
+    const chosen = shirtHiddenInput.value;
+    sizeRows.querySelectorAll(".size-row").forEach((row) => {
+      const isChosen = row.dataset.size === chosen;
+      row.classList.toggle("is-selected", isChosen);
+      row.setAttribute("aria-pressed", String(isChosen));
+    });
+  }
+  function selectSize(size) {
+    const button = shirtOptions.querySelector(`.choice-btn[data-value="${size}"]`);
+    if (button) button.click();
+    refreshRows();
+  }
+  function buildRows() {
+    sizeRows.innerHTML = "";
+    for (const entry of SIZE_CHART) {
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "size-row";
+      row.dataset.size = entry.size;
+      row.setAttribute("aria-pressed", "false");
+      row.title = `Pick size ${entry.size}`;
+      const cells = [
+        { text: entry.size, className: "size-row-size" },
+        { text: rangeText(entry.height, "cm") },
+        { text: rangeText(entry.weight, "kg") },
+        { text: rangeText(entry.chest, "cm") }
+      ];
+      for (const cell of cells) {
+        const span = document.createElement("span");
+        if (cell.className) span.className = cell.className;
+        span.textContent = cell.text;
+        row.appendChild(span);
+      }
+      row.addEventListener("click", () => selectSize(entry.size));
+      sizeRows.appendChild(row);
+    }
+  }
+  function initSizeChart() {
+    buildRows();
+    shirtOptions.addEventListener("click", refreshRows);
+    refreshRows();
   }
 
   // js/navigation.js
@@ -692,8 +938,10 @@
   }
   function renderParticipantStep() {
     const total = state.participants.length;
+    const participant = state.participants[state.currentParticipantIndex];
+    const ticketLabel = participant && participant.ticket_type === "double" ? " \xB7 Double Race Ticket" : "";
     participantCounter.hidden = total <= 1;
-    participantCounter.textContent = `Participant ${state.currentParticipantIndex + 1} of ${total}`;
+    participantCounter.textContent = `Participant ${state.currentParticipantIndex + 1} of ${total}${ticketLabel}`;
     participantTitle.textContent = SUBSTEP_TITLES[state.currentSubstep];
     updateParticipantNextState();
     substeps.forEach((element) => {
@@ -752,6 +1000,35 @@
   // js/app.js
   dobInput.setAttribute("min", "1900-01-01");
   dobInput.setAttribute("max", todayString);
+  if (typeof dobInput.showPicker === "function") {
+    dobInput.addEventListener("click", () => dobInput.showPicker());
+  }
+  document.querySelectorAll(".req").forEach((mark) => {
+    mark.setAttribute("aria-hidden", "true");
+    const label = document.createElement("span");
+    label.className = "sr-only";
+    label.textContent = " (required)";
+    mark.insertAdjacentElement("afterend", label);
+  });
+  document.querySelectorAll(".error-msg").forEach((el) => {
+    el.setAttribute("aria-live", "polite");
+  });
+  var brandHeader = document.getElementById("brand-header");
+  if (brandHeader && window.matchMedia("(hover: hover)").matches) {
+    brandHeader.addEventListener(
+      "pointermove",
+      (event) => {
+        const rect = brandHeader.getBoundingClientRect();
+        brandHeader.style.setProperty("--mx", `${(event.clientX - rect.left) / rect.width * 100}%`);
+        brandHeader.style.setProperty("--my", `${(event.clientY - rect.top) / rect.height * 100}%`);
+      },
+      { passive: true }
+    );
+    brandHeader.addEventListener("pointerleave", () => {
+      brandHeader.style.removeProperty("--mx");
+      brandHeader.style.removeProperty("--my");
+    });
+  }
   document.querySelectorAll(".segmented").forEach((group) => {
     const field = group.closest(".field");
     const hiddenInput = field.querySelector("input[type='hidden']");
@@ -850,13 +1127,13 @@
     }
     syncCurrentParticipantFromForm();
   });
-  ticketMinus.addEventListener("click", () => {
-    setTicketCount(state.participants.length - 1);
-  });
-  ticketPlus.addEventListener("click", () => {
-    setTicketCount(state.participants.length + 1);
+  ticketCards.forEach((card) => {
+    const type = card.dataset.ticketType;
+    card.querySelector('[data-dir="minus"]').addEventListener("click", () => changeTicket(type, -1));
+    card.querySelector('[data-dir="plus"]').addEventListener("click", () => changeTicket(type, 1));
   });
   ticketsNext.addEventListener("click", () => {
+    if (state.participants.length === 0) return;
     syncCurrentParticipantFromForm();
     state.visited.participants = true;
     state.editingFromReview = false;
@@ -982,17 +1259,18 @@
       input.value = value == null ? "" : String(value);
       serializedFields.appendChild(input);
     }
-    const tier = getPriceTier(/* @__PURE__ */ new Date());
-    const promo = getPromo(state.promoCode);
-    const subtotal = tier.price * state.participants.length;
-    const discount = promo ? Math.min(promo.discount, subtotal) : 0;
-    const totalPrice = Math.round((subtotal - discount) * 100) / 100;
-    addHiddenInput("ticket_count", state.participants.length);
-    addHiddenInput("price_tier", tier.name);
-    addHiddenInput("price_per_ticket", tier.price);
-    addHiddenInput("total_price", totalPrice);
-    addHiddenInput("promo_code", promo ? promo.code : "");
-    addHiddenInput("discount", discount);
+    const summary = getOrderSummary();
+    addHiddenInput("ticket_count", summary.ticketCount);
+    addHiddenInput("participant_count", summary.participantCount);
+    addHiddenInput("single_tickets", summary.singleQty);
+    addHiddenInput("double_tickets", summary.doubleQty);
+    addHiddenInput("price_tier", summary.tier.name);
+    addHiddenInput("price_per_ticket", summary.singlePrice);
+    addHiddenInput("price_per_double", summary.doublePrice);
+    addHiddenInput("subtotal", summary.subtotal);
+    addHiddenInput("promo_code", summary.promo ? summary.promo.code : "");
+    addHiddenInput("discount", summary.orderDiscount);
+    addHiddenInput("total_price", summary.total);
     state.participants.forEach((participant, index) => {
       Object.keys(participant).forEach((key) => {
         addHiddenInput(`participants[${index}][${key}]`, participant[key]);
@@ -1000,6 +1278,11 @@
     });
   }
   form.addEventListener("submit", (event) => {
+    if (state.participants.length === 0) {
+      event.preventDefault();
+      showScreen("tickets");
+      return;
+    }
     syncCurrentParticipantFromForm();
     for (let i = 0; i < state.participants.length; i++) {
       fillFormFromParticipant(state.participants[i]);
@@ -1025,11 +1308,14 @@
     }
     serializeParticipants();
   });
-  state.currentParticipantIndex = Math.min(
-    state.currentParticipantIndex,
-    state.participants.length - 1
+  state.currentParticipantIndex = Math.max(
+    0,
+    Math.min(state.currentParticipantIndex, state.participants.length - 1)
   );
+  initSizeChart();
   updateTicketUI();
-  fillFormFromParticipant(state.participants[state.currentParticipantIndex]);
+  if (state.participants[state.currentParticipantIndex]) {
+    fillFormFromParticipant(state.participants[state.currentParticipantIndex]);
+  }
   showScreen(state.currentScreen);
 })();

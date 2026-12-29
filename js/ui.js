@@ -8,6 +8,8 @@ export function setFieldError(fieldId, message) {
   const errorEl = document.getElementById(`err-${fieldId}`);
 
   if (field) {
+    const hasError = Boolean(message);
+
     // A hidden input belongs to a choice group (gender, shirt size).
     // Highlight the visible group instead of the hidden input itself.
     const hiddenGroup = field.type === "hidden"
@@ -15,9 +17,17 @@ export function setFieldError(fieldId, message) {
       : null;
 
     if (hiddenGroup) {
-      hiddenGroup.classList.toggle("invalid", Boolean(message));
+      hiddenGroup.classList.toggle("invalid", hasError);
+      hiddenGroup.setAttribute("aria-describedby", hasError ? errorEl.id : "");
     } else {
-      field.classList.toggle("invalid", Boolean(message));
+      field.classList.toggle("invalid", hasError);
+      field.setAttribute("aria-invalid", hasError ? "true" : "false");
+
+      if (hasError) {
+        field.setAttribute("aria-describedby", errorEl.id);
+      } else {
+        field.removeAttribute("aria-describedby");
+      }
     }
   }
 

@@ -2,66 +2,37 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f7f6" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c231c" />
     <title>Fuel 10 · Edition 2 · 10K · Registration</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap"
-    />
+    <link rel="icon" type="image/png" href="asset/favicon.png" />
+    <link rel="stylesheet" href="css/fonts.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/header.css" />
     <link rel="stylesheet" href="css/stepper.css" />
     <link rel="stylesheet" href="css/tickets.css" />
     <link rel="stylesheet" href="css/participant.css" />
+    <link rel="stylesheet" href="css/size-chart.css" />
     <link rel="stylesheet" href="css/nationality.css" />
     <link rel="stylesheet" href="css/category.css" />
     <link rel="stylesheet" href="css/receipt.css" />
     <link rel="stylesheet" href="css/review.css" />
     <link rel="stylesheet" href="css/buttons.css" />
+    <link rel="stylesheet" href="css/details.css" />
     <link rel="stylesheet" href="css/responsive.css" />
   </head>
   <body>
     <div class="page">
-      <header class="brand-header">
-        <p class="brand-presented">Presented by NEAK Sport</p>
-        <h1 class="brand-mark">FUEL 10</h1>
-        <p class="brand-slogan">EDITION 2 · 10K</p>
-        <p class="brand-idea">Run to the rhythm of Cambodia.</p>
-
-        <ul class="event-facts" aria-label="Event at a glance">
-          <li>
-            <span>Race day</span>
-            <strong>Sunday 28 March 2027</strong>
-          </li>
-          <li>
-            <span>Start</span>
-            <strong>5:50 AM</strong>
-            <small>Gates open 5:00 AM</small>
-          </li>
-          <li>
-            <span>Packet pickup</span>
-            <strong>Saturday 27 March 2027</strong>
-            <small>Shakeout run same day</small>
-          </li>
-          <li>
-            <span>Distance</span>
-            <strong>10 Kilometer</strong>
-            <small>1,200 runners</small>
-          </li>
-          <li>
-            <span>Categories</span>
-            <strong>Elite &amp; Open</strong>
-            <small>12 winners · $500 prize pool</small>
-          </li>
-          <li>
-            <span>Venue</span>
-            <strong>Chip Mong 271 Mega Mall</strong>
-            <small>Phnom Penh</small>
-          </li>
-        </ul>
+      <header class="brand-header" id="brand-header">
+        <p class="brand-presented">NEAK Sport Presents</p>
+        <img
+          class="brand-wordmark"
+          src="asset/Logo/FUEL10_06_Horizontal_White_Gold_Slogan.png"
+          alt="Fuel 10 — Suffer today. Shine tomorrow."
+          width="5000"
+          height="1472"
+        />
+        <p class="brand-edition"><span>Edition 2</span></p>
       </header>
 
       <nav class="checkout-progress" aria-label="Registration progress">
@@ -155,6 +126,8 @@
       </nav>
 
       <main class="panel">
+        <span class="glow-orb" aria-hidden="true"></span>
+
         <form id="fuel10-registration-form" action="/register" method="post" novalidate>
           <input type="hidden" id="race_category" value="open" />
           <input type="hidden" id="best_10k_time" value="" />
@@ -162,38 +135,53 @@
           <!-- Step 1: Tickets -->
           <section class="screen" data-screen="tickets">
             <h2 class="step-title">How many tickets?</h2>
+            <p class="step-help">Pick a ticket to lock your spot.</p>
 
-            <div class="ticket-card">
-              <div class="ticket-top">
-                <div class="ticket-info">
-                  <strong>Single Race Ticket</strong>
-                  <span>Fuel 10 · Edition 2</span>
+            <div class="ticket-card" data-ticket-type="single">
+              <div class="ticket-main">
+                <strong class="ticket-title">Single Race Ticket</strong>
+                <div class="ticket-price-row">
+                  <span class="ticket-tier"></span>
+                  <strong class="ticket-amount"></strong>
                 </div>
+              </div>
+              <div class="ticket-stub">
                 <div class="qty-control">
-                  <button
-                    type="button"
-                    id="ticket-minus"
-                    class="qty-btn"
-                    aria-label="Decrease tickets"
-                    disabled
-                  >
-                    −
-                  </button>
-                  <span class="qty-value" id="ticket-count" aria-live="polite">1</span>
-                  <button type="button" id="ticket-plus" class="qty-btn" aria-label="Increase tickets">+</button>
+                  <button type="button" class="qty-btn" data-dir="minus" aria-label="Decrease tickets" disabled>−</button>
+                  <span class="qty-value" aria-live="polite">0</span>
+                  <button type="button" class="qty-btn" data-dir="plus" aria-label="Increase tickets">+</button>
                 </div>
               </div>
-              <div class="ticket-price-row">
-                <span class="ticket-tier" id="ticket-tier-name"></span>
-                <strong class="ticket-amount" id="ticket-price"></strong>
+              <span class="ticket-perf" aria-hidden="true"></span>
+            </div>
+
+            <div class="ticket-card" data-ticket-type="double">
+              <div class="ticket-main">
+                <strong class="ticket-title">Double Race Ticket</strong>
+                <div class="ticket-price-row">
+                  <span class="ticket-tier"></span>
+                  <span class="ticket-badge"></span>
+                  <strong class="ticket-amount"></strong>
+                </div>
               </div>
+              <div class="ticket-stub">
+                <div class="qty-control">
+                  <button type="button" class="qty-btn" data-dir="minus" aria-label="Decrease tickets" disabled>−</button>
+                  <span class="qty-value" aria-live="polite">0</span>
+                  <button type="button" class="qty-btn" data-dir="plus" aria-label="Increase tickets">+</button>
+                </div>
+              </div>
+              <span class="ticket-perf" aria-hidden="true"></span>
             </div>
 
             <p class="field-hint">Up to 5 participants per registration.</p>
 
-            <div class="receipt-inline" aria-live="polite">
-              <span id="tickets-receipt-line">Race Entry × 1</span>
-              <strong id="tickets-total">$19</strong>
+            <div class="receipt-inline hidden" id="tickets-receipt" aria-live="polite">
+              <div class="receipt-lines" id="tickets-receipt-lines"></div>
+              <div class="receipt-total-row">
+                <span>Total</span>
+                <strong id="tickets-total">$0</strong>
+              </div>
             </div>
 
             <div class="nav-row">
@@ -209,6 +197,8 @@
                 <h2 class="step-title" id="participant-step-title">Personal details</h2>
               </div>
             </div>
+
+            <p class="step-help" id="participant-nudge">Almost there — details for each runner.</p>
 
             <div class="sub-progress" aria-hidden="true">
               <span class="sub-seg is-on"></span>
@@ -366,6 +356,22 @@
                 <span class="error-msg" id="err-shirt_size"></span>
               </fieldset>
 
+              <div class="size-guide">
+                <div class="size-guide-head">
+                  <h3 class="size-guide-title">Size chart</h3>
+                </div>
+
+                <div class="size-table" id="size-table" role="group" aria-label="T-shirt size chart">
+                  <div class="size-row size-row-head" aria-hidden="true">
+                    <span>Size</span>
+                    <span>Height</span>
+                    <span>Weight</span>
+                    <span>Chest</span>
+                  </div>
+                  <div id="size-rows"></div>
+                </div>
+              </div>
+
               <div class="field">
                 <label for="team">Team or club <span class="req">*</span></label>
                 <input type="text" id="team" value="None" />
@@ -406,17 +412,17 @@
           <!-- Step 3: Review -->
           <section class="screen hidden" data-screen="review">
             <h2 class="step-title">Review your details</h2>
-            <p class="step-help" id="review-help">Check your details and accept the race rules before payment.</p>
+            <p class="step-help" id="review-help">Almost there — check, accept, then pay.</p>
 
             <div class="review-list" id="review-list"></div>
 
             <div class="receipt-box" aria-label="Receipt">
               <h3 class="receipt-title">Receipt</h3>
               <div class="receipt-row">
-                <span id="review-receipt-line">Race Entry × 1</span>
-                <span id="review-receipt-amount">$19</span>
+                <span id="review-receipt-line">—</span>
+                <span id="review-receipt-amount">$0</span>
               </div>
-              <p class="receipt-note" id="review-receipt-note">Early price · $19 each</p>
+              <p class="receipt-note" id="review-receipt-note"></p>
               <p class="receipt-discount" id="review-receipt-discount" aria-live="polite"></p>
               <div class="promo-row">
                 <input
@@ -430,7 +436,7 @@
               </div>
               <div class="receipt-row receipt-total">
                 <span>Total</span>
-                <strong id="review-total">$19</strong>
+                <strong id="review-total">$0</strong>
               </div>
             </div>
 
@@ -473,19 +479,19 @@
           <!-- Step 4: Payment -->
           <section class="screen hidden" data-screen="payment">
             <h2 class="step-title">Payment</h2>
-            <p class="step-help">Check the amount, then complete payment to finish your registration.</p>
+            <p class="step-help">Last step — pay to lock your place.</p>
 
             <div class="receipt-box" aria-label="Amount to pay">
               <h3 class="receipt-title">Amount to pay</h3>
               <div class="receipt-row">
-                <span id="payment-receipt-line">Race Entry × 1</span>
-                <span id="payment-receipt-amount">$19</span>
+                <span id="payment-receipt-line">—</span>
+                <span id="payment-receipt-amount">$0</span>
               </div>
-              <p class="receipt-note" id="payment-receipt-note">Early price · $19 each</p>
+              <p class="receipt-note" id="payment-receipt-note"></p>
               <p class="receipt-discount" id="payment-receipt-discount" aria-live="polite"></p>
               <div class="receipt-row receipt-total">
                 <span>Total</span>
-                <strong id="payment-total">$19</strong>
+                <strong id="payment-total">$0</strong>
               </div>
             </div>
 
@@ -507,6 +513,49 @@
           <div id="serialized-fields"></div>
         </form>
       </main>
+
+      <details class="race-details">
+        <summary>Race details</summary>
+        <ul class="event-facts" aria-label="Event at a glance">
+          <li>
+            <span>Race day</span>
+            <strong>Sunday 28 March 2027</strong>
+          </li>
+          <li>
+            <span>Start</span>
+            <strong>5:50 AM</strong>
+            <small>Gates open 5:00 AM</small>
+          </li>
+          <li>
+            <span>Packet pickup</span>
+            <strong>Saturday 27 March 2027</strong>
+            <small>Shakeout run same day</small>
+          </li>
+          <li>
+            <span>Distance</span>
+            <strong>10K road run</strong>
+          </li>
+          <li>
+            <span>Categories</span>
+            <strong>Elite &amp; Open</strong>
+          </li>
+          <li>
+            <span>Venue</span>
+            <strong>Chip Mong 271 Mega Mall</strong>
+            <small>Phnom Penh</small>
+          </li>
+        </ul>
+      </details>
+
+      <footer class="brand-footer">
+        <img
+          src="asset/Logo/FUEL10_06_Horizontal_White_Gold_Wordmark.png"
+          alt="Fuel 10"
+          width="5000"
+          height="1194"
+        />
+        <p>Edition 2 · 10K · NEAK Sport · Phnom Penh</p>
+      </footer>
     </div>
 
     <script src="js/app.bundle.js"></script>

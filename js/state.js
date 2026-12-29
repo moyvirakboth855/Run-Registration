@@ -20,6 +20,8 @@ export function createEmptyParticipant() {
     time_sec: "",
     best_10k_time: "",
     race_category: "open",
+    ticket_type: "single",
+    pair_id: null,
     shirt_size: "",
     team: "None",
     emergency_name: "",
@@ -29,7 +31,13 @@ export function createEmptyParticipant() {
 }
 
 export const state = {
-  participants: [createEmptyParticipant()],
+  participants: [],
+
+  // How many tickets of each type the order contains.
+  tickets: { single: 0, double: 0 },
+
+  // Numbers the runner pairs ("double" tickets) 1, 2, 3...
+  nextPairId: 1,
 
   // Which top-level screens the user is allowed to click back to.
   visited: { tickets: true, participants: false, review: false, payment: false },

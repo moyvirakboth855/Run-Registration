@@ -1,0 +1,37 @@
+/* Ashcroft — the Fuel 10 display face (local files, works offline). */
+
+@font-face {
+  font-family: "Ashcroft";
+  src: url("../asset/Fonts/Ashcroft/WOFF/Ashcroft-SemiBold.woff2") format("woff2"),
+    url("../asset/Fonts/Ashcroft/WOFF/Ashcroft-SemiBold.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ashcroft";
+  src: url("../asset/Fonts/Ashcroft/WOFF/Ashcroft-Bold.woff2") format("woff2"),
+    url("../asset/Fonts/Ashcroft/WOFF/Ashcroft-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ashcroft";
+  src: url("../asset/Fonts/Ashcroft/WOFF/Ashcroft-Black.woff2") format("woff2"),
+    url("../asset/Fonts/Ashcroft/WOFF/Ashcroft-Black.woff") format("woff");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ashcroft";
+  src: url("../asset/Fonts/Ashcroft/WOFF/Ashcroft-BlackItalic.woff2") format("woff2"),
+    url("../asset/Fonts/Ashcroft/WOFF/Ashcroft-BlackItalic.woff") format("woff");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}

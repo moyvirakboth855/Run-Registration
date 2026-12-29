@@ -27,8 +27,11 @@ export function updateParticipantNextState() {
 export function renderParticipantStep() {
   const total = state.participants.length;
 
+  const participant = state.participants[state.currentParticipantIndex];
+  const ticketLabel = participant && participant.ticket_type === "double" ? " · Double Race Ticket" : "";
+
   participantCounter.hidden = total <= 1;
-  participantCounter.textContent = `Participant ${state.currentParticipantIndex + 1} of ${total}`;
+  participantCounter.textContent = `Participant ${state.currentParticipantIndex + 1} of ${total}${ticketLabel}`;
   participantTitle.textContent = SUBSTEP_TITLES[state.currentSubstep];
   updateParticipantNextState();
 

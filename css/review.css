@@ -1,13 +1,15 @@
-/* Review cards */
+/* Review cards — white cards on the dark backdrop */
 
 .review-list { margin-bottom: 20px; }
 
 .review-card {
   margin-bottom: 14px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 14px;
   overflow: hidden;
-  background: var(--surface);
+  background-color: var(--surface);
+  background-image: var(--card-bg);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
 }
 
 .review-card:last-child { margin-bottom: 0; }
@@ -18,7 +20,6 @@
   justify-content: space-between;
   gap: 12px;
   padding: 11px 12px 11px 16px;
-  background: #fafafa;
   border-bottom: 1px solid var(--line);
 }
 
@@ -31,16 +32,29 @@
 
 .review-id {
   flex-shrink: 0;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--green);
+  color: var(--gold);
+}
+
+.review-tag {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border: 1px solid rgba(198, 164, 92, 0.45);
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .review-name {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text);
   white-space: nowrap;
   overflow: hidden;
@@ -57,21 +71,21 @@
 .btn-edit {
   padding: 7px 10px;
   border: 0;
-  border-radius: 5px;
+  border-radius: 8px;
   background: transparent;
-  color: var(--green);
+  color: var(--accent);
   font-family: inherit;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: background 0.15s ease;
 }
 
-.btn-edit:hover { background: var(--green-soft); }
+.btn-edit:hover { background: var(--accent-soft); }
 
 .btn-edit:focus-visible,
 .btn-trash:focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--focus-outline);
   outline-offset: 1px;
 }
 
@@ -83,7 +97,7 @@
   height: 34px;
   padding: 0;
   border: 0;
-  border-radius: 5px;
+  border-radius: 8px;
   background: transparent;
   color: var(--muted);
   cursor: pointer;
@@ -91,7 +105,7 @@
 }
 
 .btn-trash:hover {
-  background: #fdeeee;
+  background: var(--error-bg);
   color: var(--error);
 }
 
@@ -125,14 +139,19 @@
 .waiver-box {
   padding: 15px 16px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fafafa;
+  border-radius: 14px;
+  background-color: var(--surface);
+  background-image: var(--card-bg);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
 }
 
 .waiver-box h3 {
   margin: 0 0 8px;
-  font-size: 14px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--text);
 }
 
@@ -146,6 +165,9 @@
 
 .waiver-rules li { margin-bottom: 4px; }
 .waiver-rules strong { color: var(--text); }
+
+/* Heritage gold marks the finisher-medal rule. */
+.waiver-rules li:nth-child(2) strong { color: var(--gold); }
 
 .waiver-check {
   display: flex;
@@ -163,10 +185,10 @@
 
 .waiver-check input[type="checkbox"] {
   flex-shrink: 0;
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   margin-top: 2px;
-  accent-color: var(--green);
+  accent-color: var(--accent);
   cursor: pointer;
 }
 
@@ -179,13 +201,14 @@
   min-height: 150px;
   margin-bottom: 4px;
   padding: 20px;
-  border: 1px dashed var(--line-input);
-  border-radius: 8px;
-  background: #fafafa;
+  border: 1.5px dashed var(--line-input);
+  border-radius: 14px;
+  background-color: var(--surface);
+  background-image: var(--card-bg);
   color: var(--muted);
   font-size: 14px;
   text-align: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
 }
 
 .payment-slot p { margin: 0; }
-

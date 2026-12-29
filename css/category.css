@@ -5,32 +5,32 @@
   align-items: flex-start;
   gap: 10px;
   margin: 0 0 18px;
-  padding: 13px 14px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #fafafa;
+  padding: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
   font-weight: 400;
   cursor: pointer;
 }
 
 .check-row:has(input:checked) {
-  border-color: var(--green-line);
-  background: var(--green-soft);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
 }
 
 .check-row input[type="checkbox"] {
   flex-shrink: 0;
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   margin-top: 2px;
-  accent-color: var(--green);
+  accent-color: var(--accent);
   cursor: pointer;
 }
 
 .check-row strong {
   display: block;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text);
 }
 
@@ -57,7 +57,7 @@
 .time-unit input {
   padding: 0 12px;
   text-align: center;
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
 }
@@ -65,41 +65,49 @@
 .time-colon {
   flex: none;
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
   color: var(--muted);
 }
 
-/* Category box */
+/* Category box — minimal and quiet. Open sits on white with a faint green
+   wash; Elite adds a translucent green tint + green border (no heavy fill). */
 
 .category-box {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 14px;
-  border: 1px solid var(--green-line);
-  border-radius: 6px;
-  background: var(--green-soft);
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: #ffffff;
+  background-image: linear-gradient(135deg, rgba(0, 122, 96, 0.07) 0%, rgba(0, 122, 96, 0.01) 60%, rgba(206, 220, 0, 0.04) 100%);
+  transition: background-image 0.2s ease, border-color 0.2s ease;
 }
 
 .cat-label {
-  font-size: 13px;
-  color: var(--text-soft);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .cat-value {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--green);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  white-space: nowrap;
 }
 
+/* Elite: same box with a translucent racing-green wash and green type. */
 .category-box.is-elite {
-  border-color: var(--green);
-  background: var(--green);
+  border-color: rgba(0, 114, 92, 0.45);
+  background-image: linear-gradient(135deg, rgba(0, 114, 92, 0.16) 0%, rgba(0, 114, 92, 0.06) 60%, rgba(0, 114, 92, 0.03) 100%);
 }
 
-.category-box.is-elite .cat-label { color: rgba(255, 255, 255, 0.85); }
-.category-box.is-elite .cat-value { color: #fff; }
-
+.category-box.is-elite .cat-label { color: rgba(0, 89, 79, 0.78); }
+.category-box.is-elite .cat-value { color: var(--green); }

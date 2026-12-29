@@ -4,11 +4,11 @@
 // builds and refreshes the cards.
 // ======================================================================
 
-import { TRASH_ICON } from "./config.js";
+import { TICKET_TYPES, TRASH_ICON } from "./config.js";
 import { getGenderText, getCategoryName } from "./helpers.js";
 import { state } from "./state.js";
 import { reviewList, reviewHelp } from "./dom.js";
-import { updateTicketUI } from "./tickets.js";
+import { updateTicketUI, removeTicketAt } from "./tickets.js";
 import { fillFormFromParticipant } from "./participant-form.js";
 
 /** Add one label/value row to a review card list. */
@@ -32,8 +32,8 @@ export function renderReview() {
 
   reviewList.innerHTML = "";
   reviewHelp.textContent = multiple
-    ? "Check each participant and accept the race rules before payment."
-    : "Check your details and accept the race rules before payment.";
+    ? "Almost there — check everyone, accept, then pay."
+    : "Almost there — check, accept, then pay.";
 
   state.participants.forEach((participant, index) => {
     const card = document.createElement("article");
@@ -55,6 +55,15 @@ export function renderReview() {
     nameLabel.textContent = participant.full_name || "—";
 
     title.appendChild(idLabel);
+
+    // Pair runners are tagged so you can see which ticket they belong to.
+    if (participant.ticket_type === "double") {
+      const tag = document.createElement("span");
+      tag.className = "review-tag";
+      tag.textContent = TICKET_TYPES.double.short;
+      title.appendChild(tag);
+    }
+
     title.appendChild(nameLabel);
 
     const actions = document.createElement("div");
@@ -71,14 +80,18 @@ export function renderReview() {
     );
     actions.appendChild(editButton);
 
-    // Removing is only offered when there is more than one participant.
-    if (multiple) {
+    // Removing is only offered when more than one ticket is in the order.
+    const isPair = participant.ticket_type === "double";
+    if (multiple && TICKET_TYPES[isPair ? "double" : "single"].entries < state.participants.length) {
       const removeButton = document.createElement("button");
       removeButton.type = "button";
       removeButton.className = "btn-trash";
       removeButton.dataset.index = String(index);
-      removeButton.setAttribute("aria-label", `Remove participant ${index + 1}`);
-      removeButton.title = `Remove participant ${index + 1}`;
+      const removeLabel = isPair
+        ? `Remove participant ${index + 1} and their pair`
+        : `Remove participant ${index + 1}`;
+      removeButton.setAttribute("aria-label", removeLabel);
+      removeButton.title = removeLabel;
       removeButton.innerHTML = TRASH_ICON;
       actions.appendChild(removeButton);
     }
@@ -120,15 +133,12 @@ export function renderReview() {
   });
 }
 
-/** Remove one participant (never the last one) and refresh the screen. */
+/**
+ * Remove the ticket that participant `index` belongs to: a Single removes
+ * one runner, a Double removes the pair. The last ticket stays.
+ */
 export function removeParticipant(index) {
-  if (state.participants.length <= 1) return;
-
-  state.participants.splice(index, 1);
-
-  if (state.currentParticipantIndex >= state.participants.length) {
-    state.currentParticipantIndex = state.participants.length - 1;
-  }
+  if (!removeTicketAt(index)) return;
 
   updateTicketUI();
   fillFormFromParticipant(state.participants[state.currentParticipantIndex]);

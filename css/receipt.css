@@ -1,39 +1,77 @@
-/* Price summary / receipt */
+/* Price summary / receipt — white cards on the dark backdrop */
 
 .receipt-inline {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background-color: var(--surface);
+  background-image: var(--card-bg);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+
+.receipt-lines {
+  display: grid;
+  gap: 6px;
+}
+
+.receipt-line {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 16px;
-  padding: 11px 14px;
-  border: 1px solid var(--green-line);
-  border-radius: 6px;
-  background: var(--green-soft);
   font-size: 13.5px;
   color: var(--text-soft);
 }
 
-.receipt-inline strong {
-  font-size: 16px;
-  color: var(--green);
+.receipt-line span:last-child {
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-input);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.receipt-total-row strong {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: var(--accent-glow);
 }
 
 .receipt-box {
   margin: 0 0 16px;
-  padding: 14px 16px;
-  border: 1px solid var(--green-line);
-  border-radius: 8px;
-  background: var(--green-soft);
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background-color: var(--surface);
+  background-image: var(--card-bg);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
 }
 
 .receipt-title {
-  margin: 0 0 8px;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.07em;
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--green);
+  color: var(--gold);
 }
 
 .receipt-row {
@@ -45,18 +83,25 @@
   color: var(--text);
 }
 
+.receipt-row > span:last-child,
+.receipt-row > strong:last-child {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .receipt-note {
-  margin: 3px 0 0;
+  margin: 4px 0 0;
   font-size: 12.5px;
+  line-height: 1.4;
   color: var(--text-soft);
 }
 
 .receipt-total {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid var(--green-line);
+  border-top: 1px dashed var(--line-input);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Discount line: its height is always reserved so the receipt box
@@ -65,9 +110,9 @@
   margin: 4px 0 0;
   min-height: 1.4em;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
-  color: var(--green);
+  color: var(--accent);
   visibility: hidden;
 }
 
@@ -77,35 +122,40 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .promo-row input[type="text"] {
   flex: 1 1 auto;
   min-width: 0;
-  height: 40px;
-  font-size: 13.5px;
+  height: 46px;
+  font-size: 14.5px;
 }
 
 .promo-row .btn-secondary {
   flex-shrink: 0;
-  height: 40px;
-  padding: 0 16px;
+  height: 46px;
+  padding: 0 18px;
+  font-size: 13px;
 }
 
 .receipt-total strong {
-  font-size: 19px;
-  color: var(--green);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: var(--accent-glow);
 }
 
+/* Policy note sits on the dark backdrop. */
 .policy-note {
   margin: 0 0 16px;
-  padding: 10px 13px;
-  border-left: 3px solid var(--green);
-  border-radius: 0 6px 6px 0;
-  background: #f6f8f7;
+  padding: 11px 14px;
+  border-left: 3px solid var(--yellow);
+  border-radius: 0 8px 8px 0;
+  background: rgba(255, 255, 255, 0.06);
   font-size: 12.5px;
   line-height: 1.5;
   color: var(--text-soft);
 }
-

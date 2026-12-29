@@ -1,21 +1,103 @@
 :root {
-  --page: #f4f6f5;
+  /* Fuel 10 × NEAK brand */
+  --green: #00594f;        /* racing green: primary actions on white forms */
+  --green-hover: #00463e;
+  --yellow: #cedc00;       /* energy yellow: accents on dark */
+  --gold: #c6a45c;         /* heritage gold */
+  --gold-on-dark: #d8b96f;
+  --gold-soft: #f4ead6;
+
+  /* Dark page (header, stepper, race details, footer) */
+  --page: #0c231c;
+  --surface: #143329;
+  --surface-2: #183c30;
+  --input: #0f2b22;
+  --green-soft: #144034;
+  --green-line: #245b49;
+  --text: #f5f2e8;
+  --text-soft: #d5ddd8;
+  --muted: #a8b8b1;
+  --line: #21473b;
+  --line-input: #6d8a7f;
+  --placeholder: #93a8a0;
+  --error: #ff8a7e;
+
+  /* Semantic accents — dark defaults (yellow on dark) */
+  --accent: var(--yellow);
+  --accent-glow: 0 0 20px rgba(206, 220, 0, 0.35);
+  --accent-soft: rgba(206, 220, 0, 0.1);
+  --accent-line: rgba(206, 220, 0, 0.5);
+  --accent-stripe: linear-gradient(180deg, var(--yellow), #7fb241);
+  --focus: var(--yellow);
+  --focus-halo: rgba(206, 220, 0, 0.18);
+  --focus-outline: var(--yellow);
+  --hover-soft: rgba(206, 220, 0, 0.08);
+  --selected-bg: var(--yellow);
+  --selected-fg: #030f0a;
+  --error-bg: #1d110f;
+  --error-halo: rgba(255, 138, 126, 0.2);
+  --disabled-bg: #142019;
+  --disabled-fg: #7c8b85;
+  --badge-bg: rgba(206, 220, 0, 0.12);
+  --badge-fg: var(--yellow);
+  --badge-line: rgba(206, 220, 0, 0.45);
+  --badge-glow: 0 0 16px rgba(206, 220, 0, 0.16);
+  --cta-bg: var(--yellow);
+  --cta-hover-bg: #e2ee1f;
+  --cta-fg: #030f0a;
+  --cta-border: var(--yellow);
+  --cta-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+
+  /* White form cards: white → very light green, barely there. */
+  --card-bg: linear-gradient(180deg, #ffffff 0%, #fcfefa 62%, #f2f9ee 100%);
+
+  --font-body: Arial, "Helvetica Neue", "Liberation Sans", Roboto, sans-serif;
+  --font-display: "Ashcroft", "Arial Black", Arial, sans-serif;
+}
+
+/* White, eye-friendly form cards sitting on the dark dance backdrop.
+   Redefining the tokens here flips every component inside to the light theme. */
+.ticket-card,
+.receipt-inline,
+.receipt-box,
+.review-card,
+.waiver-box,
+.payment-slot,
+.substep {
+  --text: #073c35;
+  --text-soft: #34443f;
+  --muted: #5f6e68;
   --surface: #ffffff;
-  --text: #1c2421;
-  --text-soft: #44504b;
-  --muted: #67736e;
-  --line: #e1e7e4;
-  --line-input: #cbd5d1;
-  --green: #00594f;
-  --green-hover: #003f38;
-  --green-soft: #e9f3f1;
-  --green-line: #b3d4cf;
-  --brand-deep: #073c35;
-  --brand-yellow: #cedc00;
-  --brand-gold: #c6a45c;
-  --brand-mid: #9bb33d;
-  --brand-gold-text: #a07d33;
+  --surface-2: #fbfaf5;
+  --input: #ffffff;
+  --line: #e6e2d5;
+  --line-input: #7f918a;
+  --placeholder: #6b736c;
+  --green-soft: #e7f0ec;
+  --green-line: #bcd4cd;
   --error: #c62828;
+  --gold: #6f5418;
+  --gold-soft: #f4ead6;
+  --accent: var(--green);
+  --accent-glow: none;
+  --accent-soft: var(--green-soft);
+  --accent-line: var(--green-line);
+  --focus: var(--green);
+  --focus-halo: rgba(0, 89, 79, 0.16);
+  --focus-outline: var(--green);
+  --hover-soft: #f3f8f5;
+  --selected-bg: var(--green);
+  --selected-fg: #ffffff;
+  --error-bg: #fffafa;
+  --error-halo: rgba(198, 40, 40, 0.1);
+  --disabled-bg: #efece1;
+  --disabled-fg: #5f6b66;
+  --badge-bg: var(--yellow);
+  --badge-fg: #073c35;
+  --badge-line: transparent;
+  --badge-glow: none;
+  color-scheme: light;
+  color: var(--text);
 }
 
 * { box-sizing: border-box; }
@@ -24,23 +106,55 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--page);
+  background:
+    radial-gradient(900px 480px at 50% -140px, rgba(0, 122, 96, 0.42), transparent 72%),
+    radial-gradient(720px 380px at 100% 0%, rgba(206, 220, 0, 0.09), transparent 70%),
+    radial-gradient(640px 420px at 0% 100%, rgba(0, 122, 96, 0.16), transparent 70%),
+    var(--page);
   color: var(--text);
-  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  font-size: 15px;
+  font-family: var(--font-body);
+  font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
 .hidden { display: none; }
 
+/* Mobile taps respond instantly, with no grey flash. */
+button,
+summary,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Text for screen readers only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .page {
   max-width: 700px;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
-  padding: 0 20px 64px;
+  padding: 0 20px 56px;
 }
 
+:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 2px;
+}
 
 @keyframes promo-fade {
   from { opacity: 0; }

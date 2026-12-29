@@ -1,15 +1,14 @@
 // ======================================================================
 // Entry point: connects DOM events to the feature modules.
-// Loaded from index.html with <script type="module" src="js/app.js">.
+// Bundled into js/app.bundle.js by `npm run build` and loaded from
+// index.html with a plain <script> tag (works from file://).
 // ======================================================================
 
 import { WAIVER_ERROR_MESSAGE, SCREEN_STEPS, STEP_SCREENS } from "./config.js";
 import {
   digitsOnly,
   formatPhoneNumber,
-  isValidEmailFormat,
-  getPriceTier,
-  getPromo
+  isValidEmailFormat
 } from "./helpers.js";
 import { state, todayString } from "./state.js";
 import { setFieldError, clearErrors, focusFirstInvalid, setPressed, clearFieldErrorOnEdit } from "./ui.js";
@@ -17,16 +16,16 @@ import { evaluateCategory } from "./category.js";
 import { openNationalityMenu, closeNationalityMenu } from "./nationality.js";
 import { syncCurrentParticipantFromForm, fillFormFromParticipant, updateEmailConfirmationBox } from "./participant-form.js";
 import { validateSubstep } from "./validation.js";
-import { updateTicketUI, setTicketCount } from "./tickets.js";
+import { changeTicket, updateTicketUI } from "./tickets.js";
+import { getOrderSummary } from "./order.js";
 import { removeParticipant } from "./review.js";
+import { initSizeChart } from "./size.js";
 import { showScreen, renderParticipantStep, updateParticipantNextState } from "./navigation.js";
 import {
   form,
   participantsScreen,
   substeps,
   stepperItems,
-  ticketMinus,
-  ticketPlus,
   ticketsNext,
   participantBack,
   participantNext,
@@ -49,7 +48,8 @@ import {
   minInput,
   secInput,
   promoInput,
-  promoApply
+  promoApply,
+  ticketCards
 } from "./dom.js";
 import { updatePriceDisplay } from "./pricing.js";
 // ======================================================================
@@ -59,6 +59,49 @@ import { updatePriceDisplay } from "./pricing.js";
 // Date of birth cannot be in the future or before 1900.
 dobInput.setAttribute("min", "1900-01-01");
 dobInput.setAttribute("max", todayString);
+
+// Tapping anywhere in the date field opens its calendar picker.
+if (typeof dobInput.showPicker === "function") {
+  dobInput.addEventListener("click", () => dobInput.showPicker());
+}
+
+// Screen readers hear "required" next to every asterisk.
+document.querySelectorAll(".req").forEach((mark) => {
+  mark.setAttribute("aria-hidden", "true");
+  const label = document.createElement("span");
+  label.className = "sr-only";
+  label.textContent = " (required)";
+  mark.insertAdjacentElement("afterend", label);
+});
+
+// Inline errors are announced as they appear.
+document.querySelectorAll(".error-msg").forEach((el) => {
+  el.setAttribute("aria-live", "polite");
+});
+
+// ======================================================================
+// Header spotlight: a soft glow follows the pointer over the hero.
+// ======================================================================
+const brandHeader = document.getElementById("brand-header");
+
+if (brandHeader && window.matchMedia("(hover: hover)").matches) {
+  brandHeader.addEventListener(
+    "pointermove",
+    (event) => {
+      const rect = brandHeader.getBoundingClientRect();
+      brandHeader.style.setProperty("--mx", `${((event.clientX - rect.left) / rect.width) * 100}%`);
+      brandHeader.style.setProperty("--my", `${((event.clientY - rect.top) / rect.height) * 100}%`);
+    },
+    { passive: true }
+  );
+
+  brandHeader.addEventListener("pointerleave", () => {
+    brandHeader.style.removeProperty("--mx");
+    brandHeader.style.removeProperty("--my");
+  });
+}
+
+
 
 // ======================================================================
 // Choice buttons (gender, shirt size) write their value into a hidden input
@@ -208,15 +251,15 @@ teamInput.addEventListener("blur", () => {
 // Tickets screen
 // ======================================================================
 
-ticketMinus.addEventListener("click", () => {
-  setTicketCount(state.participants.length - 1);
-});
-
-ticketPlus.addEventListener("click", () => {
-  setTicketCount(state.participants.length + 1);
+ticketCards.forEach((card) => {
+  const type = card.dataset.ticketType;
+  card.querySelector('[data-dir="minus"]').addEventListener("click", () => changeTicket(type, -1));
+  card.querySelector('[data-dir="plus"]').addEventListener("click", () => changeTicket(type, +1));
 });
 
 ticketsNext.addEventListener("click", () => {
+  if (state.participants.length === 0) return;
+
   syncCurrentParticipantFromForm();
 
   state.visited.participants = true;
@@ -399,18 +442,19 @@ function serializeParticipants() {
     serializedFields.appendChild(input);
   }
 
-  const tier = getPriceTier(new Date());
-  const promo = getPromo(state.promoCode);
-  const subtotal = tier.price * state.participants.length;
-  const discount = promo ? Math.min(promo.discount, subtotal) : 0;
-  const totalPrice = Math.round((subtotal - discount) * 100) / 100;
+  const summary = getOrderSummary();
 
-  addHiddenInput("ticket_count", state.participants.length);
-  addHiddenInput("price_tier", tier.name);
-  addHiddenInput("price_per_ticket", tier.price);
-  addHiddenInput("total_price", totalPrice);
-  addHiddenInput("promo_code", promo ? promo.code : "");
-  addHiddenInput("discount", discount);
+  addHiddenInput("ticket_count", summary.ticketCount);
+  addHiddenInput("participant_count", summary.participantCount);
+  addHiddenInput("single_tickets", summary.singleQty);
+  addHiddenInput("double_tickets", summary.doubleQty);
+  addHiddenInput("price_tier", summary.tier.name);
+  addHiddenInput("price_per_ticket", summary.singlePrice);
+  addHiddenInput("price_per_double", summary.doublePrice);
+  addHiddenInput("subtotal", summary.subtotal);
+  addHiddenInput("promo_code", summary.promo ? summary.promo.code : "");
+  addHiddenInput("discount", summary.orderDiscount);
+  addHiddenInput("total_price", summary.total);
 
   state.participants.forEach((participant, index) => {
     Object.keys(participant).forEach((key) => {
@@ -420,6 +464,12 @@ function serializeParticipants() {
 }
 
 form.addEventListener("submit", (event) => {
+  if (state.participants.length === 0) {
+    event.preventDefault();
+    showScreen("tickets");
+    return;
+  }
+
   syncCurrentParticipantFromForm();
 
   // Validate every participant before allowing the form to submit.
@@ -455,11 +505,14 @@ form.addEventListener("submit", (event) => {
 // Start
 // ======================================================================
 
-state.currentParticipantIndex = Math.min(
-  state.currentParticipantIndex,
-  state.participants.length - 1
+state.currentParticipantIndex = Math.max(
+  0,
+  Math.min(state.currentParticipantIndex, state.participants.length - 1)
 );
 
+initSizeChart();
 updateTicketUI();
-fillFormFromParticipant(state.participants[state.currentParticipantIndex]);
+if (state.participants[state.currentParticipantIndex]) {
+  fillFormFromParticipant(state.participants[state.currentParticipantIndex]);
+}
 showScreen(state.currentScreen);

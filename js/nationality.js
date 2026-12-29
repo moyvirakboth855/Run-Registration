@@ -2,7 +2,7 @@
 // Searchable nationality dropdown.
 // ======================================================================
 
-import { NATIONALITIES } from "./config.js";
+import { HIDDEN_NATIONALITIES, NATIONALITIES } from "./config.js";
 import { setFieldError } from "./ui.js";
 import { nationalityCombo, nationalityInput, nationalityMenu } from "./dom.js";
 
@@ -10,7 +10,7 @@ export function renderNationalityOptions(filterText = "") {
   const query = filterText.trim().toLowerCase();
   const matches = query
     ? NATIONALITIES.filter((name) => name.toLowerCase().includes(query))
-    : NATIONALITIES;
+    : NATIONALITIES.filter((name) => !HIDDEN_NATIONALITIES.includes(name));
 
   nationalityMenu.innerHTML = "";
 

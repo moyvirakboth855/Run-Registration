@@ -13,17 +13,14 @@ export const substeps = Array.from(document.querySelectorAll(".substep"));
 export const subSegs = Array.from(document.querySelectorAll(".sub-seg"));
 
 // Tickets screen
-export const ticketMinus = document.getElementById("ticket-minus");
-export const ticketPlus = document.getElementById("ticket-plus");
-export const ticketCountEl = document.getElementById("ticket-count");
+export const ticketCards = Array.from(document.querySelectorAll(".ticket-card"));
 export const ticketsNext = document.getElementById("tickets-next");
 export const promoInput = document.getElementById("promo-input");
 export const promoApply = document.getElementById("promo-apply");
 
 // Price / receipt elements
-export const ticketTierName = document.getElementById("ticket-tier-name");
-export const ticketPrice = document.getElementById("ticket-price");
-export const ticketsReceiptLine = document.getElementById("tickets-receipt-line");
+export const ticketsReceipt = document.getElementById("tickets-receipt");
+export const ticketsReceiptLines = document.getElementById("tickets-receipt-lines");
 export const ticketsTotal = document.getElementById("tickets-total");
 
 export const reviewReceiptLine = document.getElementById("review-receipt-line");
@@ -67,6 +64,10 @@ export const teamInput = document.getElementById("team");
 export const genderHiddenInput = document.getElementById("gender");
 export const shirtHiddenInput = document.getElementById("shirt_size");
 export const waiverCheckbox = document.getElementById("waiver_agreed");
+
+// Size chart (race kit step)
+export const shirtOptions = document.getElementById("shirt-options");
+export const sizeRows = document.getElementById("size-rows");
 
 export const nationalityCombo = document.getElementById("nationality-combo");
 export const nationalityInput = document.getElementById("nationality");

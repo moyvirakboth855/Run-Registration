@@ -1,0 +1,90 @@
+/* T-shirt size chart (race kit step, inside the white substep card) */
+
+.size-guide {
+  margin: 4px 0 20px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.size-guide-head { display: flex; align-items: center; justify-content: space-between; }
+
+.size-guide-title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.size-table {
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--line);
+}
+
+.size-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1px;
+  width: 100%;
+  align-items: stretch;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: var(--line);
+  font-family: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  color: var(--text-soft);
+}
+
+.size-row > span {
+  display: flex;
+  align-items: center;
+  padding: 9px 8px;
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.size-row-head {
+  border-top: 0;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.size-row-head > span { padding: 8px; }
+
+.size-row-head > span:first-child { justify-content: center; }
+
+.size-row-size {
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+button.size-row { cursor: pointer; }
+
+button.size-row:hover > span { background: var(--hover-soft); }
+
+button.size-row:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: -2px;
+}
+
+button.size-row.is-selected > span {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+button.size-row.is-selected .size-row-size { color: var(--accent); }

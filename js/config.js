@@ -3,7 +3,7 @@
 // No imports: every other module may import from here.
 // ======================================================================
 
-export const MAX_TICKETS = 5;
+export const MAX_PARTICIPANTS = 5;
 export const WAIVER_ERROR_MESSAGE =
   "Please agree to the race rules and waiver before proceeding to payment.";
 export const SUBSTEP_TITLES = ["Personal details", "Race category", "Race kit", "Emergency contact"];
@@ -16,10 +16,30 @@ export const PRICE_TIERS = [
   { name: "Late", price: 25, endDate: "2027-03-27" }
 ];
 
-// Promo codes: fixed USD amount off each ticket.
+// Ticket packages. `entries` = how many participants one ticket covers.
+// "single" price comes from the active PRICE_TIERS; "double" has its own price.
+export const TICKET_TYPES = {
+  single: { name: "Single Race Ticket", short: "Single", entries: 1 },
+  double: { name: "Double Race Ticket", short: "Double", entries: 2, price: 36 }
+};
+
+// Race T-shirt size chart (unisex fit). Ranges are [min, max] in cm / kg.
+export const SIZE_CHART = [
+  { size: "XS", height: [150, 160], weight: [42, 52], chest: [80, 88] },
+  { size: "S", height: [158, 168], weight: [50, 60], chest: [86, 94] },
+  { size: "M", height: [166, 175], weight: [58, 70], chest: [92, 100] },
+  { size: "L", height: [173, 182], weight: [68, 80], chest: [98, 108] },
+  { size: "XL", height: [180, 188], weight: [78, 92], chest: [106, 116] },
+  { size: "2XL", height: [186, 196], weight: [90, 105], chest: [114, 124] }
+];
+
+// Promo codes: fixed USD amount off the whole order.
 export const PROMO_CODE = [
   { code: "both168", discount: 2 }
 ];
+
+// Hidden from the default nationality list; they appear once typed.
+export const HIDDEN_NATIONALITIES = ["Thai"];
 
 export const NATIONALITIES = [
   "Cambodian",

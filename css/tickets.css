@@ -1,91 +1,227 @@
-/* Main panel */
+/* Main panel — dark green stage with soft neon glows; white tickets sit on top. */
 
 .panel {
+  position: relative;
+  overflow: hidden;
   padding: 28px 30px 30px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  border: 1px solid #1e4b3c;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(0, 122, 96, 0.26), transparent 55%),
+    radial-gradient(80% 60% at 0% 100%, rgba(206, 220, 0, 0.07), transparent 60%),
+    linear-gradient(180deg, #102e24 0%, #0b211a 46%, #081a14 80%, #081a14 100%);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.42), 0 0 70px rgba(0, 122, 96, 0.2);
 }
 
+.panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* A single soft glowing orb drifting in the corner of the form.
+   Pure CSS — no images, no script, frozen by reduced-motion. */
+.glow-orb {
+  position: absolute;
+  top: -46px;
+  right: -38px;
+  z-index: 0;
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, rgba(206, 220, 0, 0.62), rgba(0, 122, 96, 0.36) 46%, rgba(0, 89, 79, 0) 72%);
+  filter: blur(6px);
+  opacity: 0.75;
+  pointer-events: none;
+  animation: orb-float 9s ease-in-out infinite alternate;
+}
+
+@keyframes orb-float {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.58; }
+  to { transform: translate3d(-14px, 20px, 0) scale(1.08); opacity: 0.84; }
+}
+
+/* Headings float on the dark stage. */
 .step-title {
   margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.3;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
   color: var(--text);
+  text-shadow: 0 0 18px rgba(206, 220, 0, 0.22), 0 0 42px rgba(0, 122, 96, 0.35);
+}
+
+.step-title::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--yellow), #7fb241);
+  box-shadow: 0 0 14px rgba(206, 220, 0, 0.55), 0 0 30px rgba(206, 220, 0, 0.25);
 }
 
 .step-help {
-  margin: 5px 0 22px;
-  font-size: 14px;
-  color: var(--muted);
+  margin: 12px 0 22px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--text-soft);
 }
-
-/* Tickets */
+/* ------------------------------------------------------------------
+   Tickets — perforated ticket cards. The surface lives on ::before so
+   real mask cut-outs (not painted circles) can be punched at the tear
+   line, letting the panel gradient show through on every screen size.
+   ------------------------------------------------------------------ */
 
 .ticket-card {
-  margin-top: 22px;
-  padding: 16px 20px 14px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fafbfa;
+  --stub-w: 156px;
+  --notch-r: 7px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--stub-w);
+  margin-top: 16px;
+  isolation: isolate;
 }
 
-.ticket-top {
+/* Shadow plate sits behind the masked surface. */
+.ticket-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
+  pointer-events: none;
+}
+
+/* Ticket surface: white-to-ivory gradient + border, punched at the tear line. */
+.ticket-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 1.5px solid #dfe7df;
+  border-radius: 16px;
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, #ffffff 0%, #fbfdf7 55%, #edf4e4 100%);
+  -webkit-mask-image:
+    radial-gradient(circle var(--notch-r) at calc(100% - var(--stub-w)) 0, transparent 98%, #000 100%),
+    radial-gradient(circle var(--notch-r) at calc(100% - var(--stub-w)) 100%, transparent 98%, #000 100%);
+  mask-image:
+    radial-gradient(circle var(--notch-r) at calc(100% - var(--stub-w)) 0, transparent 98%, #000 100%),
+    radial-gradient(circle var(--notch-r) at calc(100% - var(--stub-w)) 100%, transparent 98%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  transition: background-image 0.2s ease, border-color 0.2s ease;
+}
+
+/* Picked: green ring, left stripe, soft green tint. */
+.ticket-card.is-active::before {
+  border-color: rgba(0, 114, 92, 0.7);
+  background-image: linear-gradient(180deg, #ffffff 0%, #f6fbf3 55%, #e4f1db 100%);
+  box-shadow: inset 5px 0 0 0 var(--accent);
+}
+
+.ticket-card.is-active::after {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26), 0 0 24px rgba(206, 220, 0, 0.16);
+}
+
+.ticket-main {
+  position: relative;
+  z-index: 1;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.ticket-info {
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
   min-width: 0;
+  padding: 18px 18px 16px 22px;
 }
 
-.ticket-info strong {
+.ticket-title {
   display: block;
-  font-size: 15px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
   color: var(--text);
-}
-
-.ticket-info span {
-  display: block;
-  margin-top: 2px;
-  font-size: 13px;
-  color: var(--muted);
 }
 
 .ticket-price-row {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
+  gap: 8px;
 }
 
 .ticket-tier {
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
+  white-space: nowrap;
 }
 
-.ticket-amount {
-  font-size: 20px;
+/* "Save $2" pill — glowing yellow */
+.ticket-badge {
+  padding: 2px 8px;
+  border: 1px solid rgba(206, 220, 0, 0.9);
+  border-radius: 999px;
+  background-color: var(--yellow);
+  background-image: linear-gradient(180deg, #e6f22a 0%, var(--yellow) 60%, #b9c700 100%);
+  color: #073c35;
+  font-size: 10px;
   font-weight: 700;
-  line-height: 1.2;
-  color: var(--green);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 0 16px rgba(206, 220, 0, 0.42);
+}
+
+.ticket-badge:empty { display: none; }
+
+.ticket-amount {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 0 0 16px rgba(0, 122, 96, 0.22);
+}
+
+/* Ticket stub: holds the quantity stepper (transparent, so the surface
+   gradient runs straight through it). */
+.ticket-stub {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 10px;
+}
+
+/* Dashed tear line between the main body and the stub. */
+.ticket-perf {
+  position: absolute;
+  top: 10px;
+  right: var(--stub-w);
+  bottom: 10px;
+  z-index: 1;
+  width: 2px;
+  background: repeating-linear-gradient(180deg, rgba(0, 89, 79, 0.3) 0 5px, transparent 5px 10px);
+  pointer-events: none;
 }
 
 .qty-control {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  margin-left: auto;
+  gap: 5px;
   flex-shrink: 0;
 }
 
@@ -96,44 +232,52 @@
   width: 42px;
   height: 42px;
   padding: 0;
-  border: 1px solid var(--line-input);
-  border-radius: 6px;
-  background: var(--surface);
+  border: 1.5px solid var(--line-input);
+  border-radius: 10px;
+  background: var(--input);
   color: var(--text);
-  font-family: inherit;
-  font-size: 20px;
-  font-weight: 500;
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 700;
   line-height: 1;
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
 
 .qty-btn:hover:not(:disabled) {
-  border-color: var(--green);
-  color: var(--green);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.qty-btn:active:not(:disabled) {
+  background: var(--selected-bg);
+  border-color: var(--selected-bg);
+  color: var(--selected-fg);
 }
 
 .qty-btn:focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--focus-outline);
   outline-offset: 2px;
 }
 
 .qty-btn:disabled {
-  color: #b6bcc1;
-  background: #f5f6f6;
+  color: var(--disabled-fg);
+  background: var(--disabled-bg);
+  border-color: var(--line);
   cursor: default;
 }
 
 .qty-value {
-  min-width: 36px;
+  min-width: 26px;
   text-align: center;
-  font-size: 17px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
 
 .ticket-card + .field-hint {
-  margin-top: 10px;
+  margin-top: 12px;
 }
-
