@@ -27,30 +27,34 @@ black so it stays dark but easy on the eyes:
   error `#C62828`
 - Date of birth is a native date picker that draws its own calendar glyph inside the field (the
   native indicator is transparent and confined to the field), so nothing sticks out of the box on
-  phones; tapping anywhere opens the calendar.
+  phones; tapping anywhere opens the calendar. "Thai" is hidden from the default nationality list
+  and appears once typed
 - The Elite/Open category box is minimal and quiet: **Open** sits on white with a faint green wash
   and deep-green value; **Elite** keeps the white base but adds a translucent racing-green tint,
   green border and green type (no heavy fill). **Race details** uses the same dark gradient language
   as the form panel, with the race-day row highlighted in lime
-- Date of birth is a native date picker whose whole field opens the calendar (calendar icon in a
-  46px button on the right); "Thai" is hidden from the default nationality list and appears once
-  typed
 - The size chart shows only the title and the tap-to-pick rows (no helper paragraph or footnote)
-- Headlines: Ashcroft (display face from `asset/Fonts/Ashcroft`), body: Arial 16px
+- Headlines: Ashcroft (the display face; only the 700 and 900 weights ship, as woff2 in
+  `asset/optimized/fonts/`), body: Arial 16px
 - Mobile-oriented: 14px side margins, 44–54px tap targets, full-width cards, a sticky bottom
   action row, `100dvh` page height and `viewport-fit=cover` for notched phones; everything stays
   one column below 768px
 
-Brand assets in use:
+Brand assets in use — every file the page loads lives in `asset/optimized/` (the only asset folder
+tracked in git):
 
-- `asset/Logo/FUEL10_06_Horizontal_White_Gold_Slogan.png` — header wordmark (white + slogan),
-  with a white/yellow glow; the header shows only presented line, wordmark and EDITION 2 (no meta line)
-- `asset/Logo/FUEL10_06_Horizontal_White_Gold_Wordmark.png` — footer
-- `asset/Finish Line/Twin golden nagas frame the start line.png` (optimized to
-  `asset/optimized/nagas-start.jpg`) — header background under a deep-green veil
-- The seven photos in `asset/Dance/` are kept in the repo but **not used** — no photo background
-  behind the form, so the page stays clean, minimal and light on memory
-- `asset/favicon.png` — browser tab icon
+- `asset/optimized/logo-slogan.webp` — header wordmark (white + slogan, 1000px wide downscale of
+  `asset/Logo/FUEL10_06_Horizontal_White_Gold_Slogan.png`) with a white/yellow glow; the header
+  shows only the presented line, wordmark and EDITION 2 (no meta line)
+- `asset/optimized/logo-wordmark.webp` — footer (640px downscale)
+- `asset/optimized/nagas-start.jpg` — header background under a deep-green veil (from
+  `asset/Finish Line/`)
+- `asset/optimized/fonts/ashcroft-bold.woff2` + `ashcroft-black.woff2` — the two Ashcroft weights
+  used by the UI
+- `asset/optimized/favicon.png` — browser tab icon
+- The brand source folders (`asset/Dance`, `asset/Kit`, `asset/Finish Line`, `asset/Fonts`,
+  `asset/Logo`) stay local and git-ignored — no photo background behind the form, and the kit,
+  shirt, medal and dance photos never reach the repo
 
 The header carries a pointer-follow spotlight (set `--mx` / `--my` in `js/app.js`), and the full
 event facts (start time, packet pickup, distance, categories) sit in the collapsed **Race details**
@@ -66,8 +70,8 @@ two compact rows — ticket name, then tier label ("Early price" / "Pair price")
 SAVE $2 pill and the price — sized so the card is easy to read and tap without wasted height. A picked ticket gets a green ring, an inset
 left stripe and a soft yellow glow.
 
-The ticket step's **Continue** button is right-aligned (min-width 190px) so it is an easy thumb
-target; all other steps split Back / Continue evenly. Short runner-facing nudges keep the flow
+The ticket step's **Continue** button sits on the right and is exactly as wide as the Continue
+button on the split Back / Continue steps (half the row minus half the gap: `flex: 0 0 calc(50% - 6px)`). Short runner-facing nudges keep the flow
 moving ("Almost there — details for each runner.", "Almost there — check, accept, then pay.",
 "Last step — pay to lock your place."), set in `.step-help` / `#participant-nudge` / `#review-help`.
 
@@ -91,11 +95,10 @@ Deployed from the `main` branch root: <https://moyvirakboth855.github.io/Run-Reg
 
 - GitHub Pages serves the repo as-is, so nothing is built in CI: `js/app.bundle.js` and the CSS
   must be committed (run `npm run build` after touching `js/*.js`).
-- `.gitignore` ignores everything under `asset/` except `asset/optimized/nagas-start.jpg`, so the
-  public repo carries the code and the finish-line photo only. Logos, the Ashcroft font files,
-  the favicon and the kit/dance photos stay local — on Pages the page hides the missing logos
-  (`.is-missing`) and headings fall back to Arial Black.
-- `.nojekyll` at the repo root stops GitHub's Jekyll pass so files are served verbatim.
+- `.gitignore` ignores everything under `asset/` except `asset/optimized/`. That folder is
+  exactly what the live site loads: the finish-line photo, the two white-gold logos (downscaled
+  WebP), the favicon and the two Ashcroft woff2 weights. The rest of the brand material (Dance,
+  Kit, Finish Line, OTF/WOFF sources, other logo variants) stays local and never enters the repo.
 - The form still posts to `/register`. On Pages that endpoint does not exist — the checkout is a
   front-end prototype until NEAK's backend is connected.
 
@@ -119,7 +122,7 @@ npm run build # regenerates js/app.bundle.js (or: npm run watch)
 index.html            # markup only (one <form>, four <section class="screen">)
 package.json          # build script (esbuild bundles js/app.js → js/app.bundle.js)
 css/                  # styles split by area, loaded in order from index.html
-  fonts.css           #   Ashcroft @font-face (local woff2/woff)
+  fonts.css           #   Ashcroft @font-face (700 + 900 woff2 from asset/optimized/fonts)
   base.css            #   dark-stage + white-card palette tokens, reset, layout
   header.css          #   dark-green opening section with finish-line photo + footer
   stepper.css         #   top progress stepper

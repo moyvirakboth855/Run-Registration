@@ -24,13 +24,10 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
-# Brand material stays local. Everything under asset/ is ignored except the
-# finish-line photo that is already on the public page — logos, fonts, favicon,
-# shirts, medals and dance photos are never committed.
+
 asset/*
 !asset/optimized/
-asset/optimized/*
-!asset/optimized/nagas-start.jpg
+fuel10/
 
 # Logs
 *.log

@@ -72,8 +72,11 @@
   margin-top: 12px;
 }
 
-.nav-row > .btn-primary { min-width: 190px; }
+/* A lone Continue matches the width of Continue on the split Back/Continue steps:
+   half the row, less half of the 12px gap. */
+.nav-row > .btn-primary {
+  flex: 0 0 calc(50% - 6px);
+  min-width: 0;
+}
 
 .nav-row.split > * { flex: 1 1 0; }
-
-.nav-row.split > .btn-primary { min-width: 0; }

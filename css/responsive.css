@@ -121,8 +121,6 @@
     background: linear-gradient(180deg, rgba(8, 26, 20, 0) 0%, #081a14 42%);
   }
 
-  .nav-row > .btn-primary { min-width: 150px; }
-
   .btn-primary,
   .btn-secondary {
     height: 54px;
@@ -140,7 +138,6 @@
   .size-row { font-size: 10.5px; }
   .size-row > span { padding: 9px 3px; }
   .size-row-head { font-size: 9px; }
-  .nav-row > .btn-primary { min-width: 132px; }
 }
 
 /* Narrow phones: drop the chest column so height/weight stay full size,
